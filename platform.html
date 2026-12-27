@@ -8,12 +8,18 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14263F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fontlar.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/uc3.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/addons/OrbitControls.js">
+<link rel="modulepreload" href="js/3d/kalite.js">
+<link rel="modulepreload" href="js/3d/kure.js">
+<link rel="modulepreload" href="js/3d/salon.js">
+<link rel="preload" href="data/kure.json" as="fetch" crossorigin>
 <script type="module" src="js/3d/index.js"></script>
 </head>
 <body>
@@ -74,6 +80,7 @@
 
 <script src="js/data/harita2d.js"></script>
 <script src="js/data/veri.js"></script>
+<script src="js/ortak.js"></script>
 <script src="js/platform/ikonlar.js"></script>
 <script src="js/platform/durum.js"></script>
 <script src="js/platform/ui.js"></script>

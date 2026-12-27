@@ -12,11 +12,11 @@ SAYFALAR.eslesme = () => {
     <div class="kafa"><div><div class="ust-etiket">${ik('bag',14)} Kardeş YEG eşleştirmesi</div><h1>Size en uygun <em>kardeş YEG'i</em> bulun</h1><p class="aciklama">Ürün, öncelik ve dil uyumuna göre ağdaki tüm YEG'ler taranır. Teklif gönderin; kabul edildiğinde haritada bağınız oluşur.</p></div></div>
     ${g.length?`<div class="kart pad rise" style="margin-bottom:16px;border-color:#EBD9A0;background:linear-gradient(180deg,#FFFBEF,#fff)"><div class="satir" style="margin-bottom:12px">${ik('zarf',18)}<h2>Gelen kardeşlik teklifleri <span class="cip u" style="margin-left:6px">${g.length}</span></h2></div>
       ${g.map(id=>{const y=yeg(id);return `<div class="satir sar" style="padding:10px 0;border-top:1px solid var(--krem2)" id="gel-${id}">${av(y)}<div style="flex:1;min-width:200px"><b>${esc(y.ad)}</b><div class="soluk k12">“${esc(y.ara)}”</div></div>${halka(puan(b,y).p,44,5)}<button class="btn cizgi k" onclick="gelenRed('${id}')">Reddet</button><button class="btn altin k" onclick="kardesKabul('${id}')">${ik('tik',14)} Kabul et</button></div>`;}).join('')}</div>`:''}
-    <div class="grid" style="grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start" id="eIzgara">
-      <div class="kart pad rise" style="position:sticky;top:86px">
+    <div class="grid" id="eIzgara">
+      <div class="kart pad rise yapis">
         <h2 style="margin-bottom:14px">Kriterler</h2>
-        <label class="alan" style="margin-bottom:14px">Ürünler ${sec('eu',TUM_URUN,eslesme.urun)}</label>
-        <label class="alan" style="margin-bottom:14px">Öncelikler ${sec('eo',TUM_ONC,eslesme.onc)}</label>
+        <div class="alan" style="margin-bottom:14px">Ürünler ${sec('eu',TUM_URUN,eslesme.urun)}</div>
+        <div class="alan" style="margin-bottom:14px">Öncelikler ${sec('eo',TUM_ONC,eslesme.onc)}</div>
         <label class="alan" style="margin-bottom:16px">Kapsam<select class="f" id="eK"><option value="hepsi">Türkiye ve Avrupa</option><option value="ab">Yalnızca Avrupa</option><option value="tr">Yalnızca Türkiye</option></select></label>
         <button class="btn ana" style="width:100%" id="eBasla">${ik('parilti',16)} Eşleştir</button>
       </div>
@@ -30,7 +30,6 @@ SAYFALAR.eslesme = () => {
 };
 function gelenRed(id){ D.gelen[D.aktif]=D.gelen[D.aktif].filter(x=>x!==id); kaydet(); const el=$('#gel-'+id); if(el){ el.style.transition='all .3s'; el.style.opacity=0; el.style.transform='translateX(20px)'; setTimeout(()=>yenile(true),300);} toast('Teklif reddedildi','x'); }
 SAYFALAR.eslesme.sonra = () => {
-  const i=$('#eIzgara'); if(matchMedia('(max-width:900px)').matches){ i.style.gridTemplateColumns='1fr'; i.firstElementChild.style.position='static'; }
   $('#eK').value = eslesme.kapsam;
   kureKur($('#eKure'), { otoDon:false }).then(k => { if(!k) return; if(!YUMUSAK) k.odak(D.aktif, 3.0); if (eslesme.sonuc) adayYaylari(false); });
   $$('input[name=eu]').forEach(x=>x.onchange=()=>eslesme.urun=$$('input[name=eu]:checked').map(i=>i.value));
@@ -40,7 +39,7 @@ SAYFALAR.eslesme.sonra = () => {
   if (eslesme.sonuc) sonucCiz(false);
 };
 function esles(){
-  const b = ben(), bt = $('#eBasla'); bt.disabled = true;
+  const b = ben(), e = eslesme, bt = $('#eBasla'); bt.disabled = true;
   if (aktifKure) { aktifKure.yaylariKur(kureBaglari(), false); aktifKure.vurgula(null); aktifKure.odak(b.id, 3.6); aktifKure.radar(b.id); }
   const adimlar = [`${Y.length-1} YEG taranıyor`,'Ürün uyumu hesaplanıyor','Öncelikler ve dil karşılaştırılıyor','Sonuçlar sıralanıyor'];
   $('#eTarama').innerHTML = `<div class="tarama">${adimlar.map((a,i)=>`<div class="a" id="ta${i}"><span class="don" style="visibility:hidden"></span>${a}</div>`).join('')}</div>`;
@@ -51,7 +50,7 @@ function esles(){
     setTimeout(()=>{ const el=$('#ta'+i); if(!el) return; el.classList.add('on'); $('.don',el).style.visibility='visible'; }, i*520);
     setTimeout(()=>{ const el=$('#ta'+i); if(!el) return; el.classList.add('tamam'); $('.don',el).outerHTML=ik('tik',16); }, i*520+480);
   });
-  setTimeout(()=>{ if(!$('#eSonuc')) return; aktifKure?.radarDur(); bt.disabled=false;
+  setTimeout(()=>{ if(!bt.isConnected || eslesme!==e) return; aktifKure?.radarDur(); bt.disabled=false;
     eslesme.sonuc = sirali.map(y=>({id:y.id,...puan(b,y,eslesme.urun,eslesme.onc)})).sort((a,c)=>c.p-a.p).slice(0,8);
     sonucCiz(true); }, adimlar.length*520+300);
 }

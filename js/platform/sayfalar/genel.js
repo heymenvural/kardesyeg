@@ -17,7 +17,7 @@ SAYFALAR.genel = () => {
       ${[[Y.length,'Kayıtlı YEG','+3 bu ay',[3,5,6,8,9,12,15,18,21,26]],[ULKELER.length,'Ülke','',[4,6,7,8,9,10,11,12,13,14]],[tumBaglar().length,'Kardeş YEG bağı','+5',[2,3,4,6,7,9,11,13,15,17]],[projeler().length,'Ortak proje',acik+' açık',[1,1,2,3,3,4,5,6,7,8]],[1284,'Bu ay mesaj','%18',[300,420,380,520,610,700,840,910,1100,1284]]]
         .map(([s,l,a,v],i)=>`<div class="kart kpi rise" style="--i:${i}">${spark(v)}<div class="s" data-say="${s}">0</div><div class="l">${l}</div>${a?`<span class="art">${a}</span>`:''}</div>`).join('')}
     </div>
-    <div class="grid" style="grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin-bottom:16px" id="anaIzgara">
+    <div class="grid" id="anaIzgara">
       <div class="kart rise kure-kart" style="--i:2">
         <div class="kure-kap" id="anaKure">
           <div class="kure-ust">
@@ -42,11 +42,11 @@ SAYFALAR.genel = () => {
       </div>
       <div class="kart pad rise" style="--i:5">
         <div class="satir arasi" style="margin-bottom:14px"><h2>Ortak arayan projeler</h2><a href="#projeler" class="k12">Tümü</a></div>
-        ${projeler().filter(p=>p.durum==='ortak').slice(0,3).map(p=>{const o=projeOrtaklari(p), sl=Math.max(0,p.aranan-Object.entries(D.basvuru).filter(([k,v])=>k.startsWith(p.id+'|')&&v==='ortak').length), top=o.length+1+sl; return `<div style="padding:10px 0;border-bottom:1px solid var(--krem2);cursor:pointer" onclick="git('proje/${p.id}')"><b style="font-size:13.5px">${esc(p.ad)}</b><div class="satir arasi" style="margin-top:6px"><span class="soluk k12">${esc(p.program)}</span><span class="k12"><b>${o.length+1}</b>/${top} ortak</span></div><div class="ilerleme" style="margin-top:6px;height:6px"><i data-w="${(o.length+1)/top*100}"></i></div></div>`;}).join('')}
+        ${projeler().filter(p=>p.durum==='ortak').slice(0,3).map(p=>{const o=projeOrtaklari(p), top=o.length+1+bosYer(p); return `<div style="padding:10px 0;border-bottom:1px solid var(--krem2);cursor:pointer" onclick="git('proje/${p.id}')"><b style="font-size:13.5px">${esc(p.ad)}</b><div class="satir arasi" style="margin-top:6px"><span class="soluk k12">${esc(p.program)}</span><span class="k12"><b>${o.length+1}</b>/${top} ortak</span></div><div class="ilerleme" style="margin-top:6px;height:6px"><i data-w="${(o.length+1)/top*100}"></i></div></div>`;}).join('')}
       </div>
       <div class="kart pad rise" style="--i:6">
         <div class="satir arasi" style="margin-bottom:14px"><h2>Yaklaşan</h2>${ik('takvim',18)}</div>
-        ${ETKINLIK.map(e=>`<div class="satir" style="padding:9px 0;border-bottom:1px solid var(--krem2);align-items:flex-start"><div style="width:46px;flex:none;text-align:center;background:var(--krem);border-radius:10px;padding:5px 0"><b style="display:block;font-size:17px;line-height:1">${e.g}</b><span class="soluk" style="font-size:11px">${e.a}</span></div><div><b style="font-size:13.5px">${esc(e.ad)}</b><div class="soluk k12">${esc(e.d)}</div></div></div>`).join('')}
+        ${ETKINLIK.map(e=>({...e,t:gunSonra(e.gun)})).map(e=>`<div class="satir" style="padding:9px 0;border-bottom:1px solid var(--krem2);align-items:flex-start"><div style="width:46px;flex:none;text-align:center;background:var(--krem);border-radius:10px;padding:5px 0"><b style="display:block;font-size:17px;line-height:1">${e.t.getDate()}</b><span class="soluk" style="font-size:11px">${AY_AD[e.t.getMonth()].slice(0,3)}</span></div><div><b style="font-size:13.5px">${esc(e.ad)}</b><div class="soluk k12">${esc(e.d)}</div></div></div>`).join('')}
       </div>
     </div>
   </div>`;
@@ -54,7 +54,6 @@ SAYFALAR.genel = () => {
 SAYFALAR.genel.sonra = () => {
   kureKur($('#anaKure')).then(k => { if(!k) return; if(!YUMUSAK) k.ucus(43, 17, 3.1); kureGorusBagla(k); });
   $('#akisListe').addEventListener('click', akisTikla);
-  const mq = matchMedia('(max-width:1100px)'); const f=()=>{ const g=$('#anaIzgara'); if(g) g.style.gridTemplateColumns = mq.matches?'1fr':'minmax(0,1.65fr) minmax(0,1fr)'; }; f();
 };
 
 

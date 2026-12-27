@@ -4,26 +4,29 @@
 const NAV = [['genel','Genel bakış','ev'],['harita','Ağ haritası','harita'],['yegler','YEG\'ler','ekip'],['_','İş birliği'],['eslesme','Kardeş eşleştirme','bag'],['projeler','Ortak projeler','klasor'],['festival','Festival daveti','festival'],['mesajlar','Mesajlar','mesaj'],['fon','Fon rehberi','para']];
 function navCiz(){
   const h=(location.hash.slice(1)||'genel').split('/')[0], esle={yeg:'yegler',proje:'projeler','proje-olustur':'projeler'}[h]||h;
-  const msj = Object.values(D.okunmadi).reduce((a,b)=>a+b,0), gel = gelenler().length;
+  const msj = Object.values(hesap().okunmadi).reduce((a,b)=>a+b,0), gel = gelenler().length;
   $('#nav').innerHTML = NAV.map(([k,l,i])=>k==='_'?`<div class="baslik">${l}</div>`:`<a href="#${k}" class="${esle===k?'on':''}">${ik(i,18)}${l}${k==='mesajlar'&&msj?`<span class="rozet">${msj}</span>`:''}${k==='eslesme'&&gel?`<span class="rozet">${gel}</span>`:''}</a>`).join('');
   const b=ben(); $('#benAv').innerHTML=av(b); $('#benAd').textContent=b.ad;
 }
 function git(h){ if(location.hash==='#'+h) yenile(); else location.hash=h; }
 let sonRota = null;
+/* yumusak: aynı sayfa yerinde yenilenir; animasyon oynatılmaz, kaydırma konumu korunur */
 function yenile(yumusak){
   const [r, p] = (location.hash.slice(1)||'genel').split('/');
   const sayfa = SAYFALAR[r] ? r : 'genel', v = $('#view');
-  const yeniRota = sonRota !== location.hash; sonRota = location.hash;
+  const yeniRota = sonRota !== location.hash, y = yeniRota ? 0 : scrollY; sonRota = location.hash;
   aktifHarita = null; aktifKure = null; aktifSalon = null;
-  const ciz = () => { window.YUMUSAK = !!yumusak; v.classList.toggle('yumusak', !!yumusak); v.innerHTML = SAYFALAR[sayfa](p); SAYFALAR[sayfa].sonra?.(p); canlandir(v); navCiz(); };
-  if (yeniRota && !yumusak) {
-    if (r!=='yeg') profilSekme='genel';
-    scrollTo({top:0});
-    v.classList.remove('yumusak');
-    v.innerHTML = `<div class="iskelet" style="height:38px;width:42%;margin-bottom:12px"></div><div class="iskelet" style="height:16px;width:60%;margin-bottom:26px"></div><div class="grid g3">${'<div class="iskelet" style="height:180px"></div>'.repeat(6)}</div>`;
-    setTimeout(ciz, 230);
-  } else { const y=scrollY; ciz(); scrollTo({top:y}); }
+  YUMUSAK = !!yumusak && !yeniRota;
+  if (yeniRota) { if (r!=='yeg') profilSekme='genel'; $$('.modal-perde').forEach(m=>m.remove()); }
+  v.classList.toggle('yumusak', YUMUSAK);
+  v.innerHTML = SAYFALAR[sayfa](p); SAYFALAR[sayfa].sonra?.(p); canlandir(v); navCiz();
+  scrollTo({top:y});
   $('#side').classList.remove('acik'); $('#perde').classList.remove('acik');
+}
+/* Arka planda gelen değişiklikler için: kullanıcı yazı yazıyorsa sayfayı elinden almaz */
+function yenileSessiz(){
+  const e = document.activeElement;
+  if (e?.closest('#view') && e.matches('textarea,input:not([type=checkbox]):not([type=radio])')) navCiz(); else yenile(true);
 }
 window.addEventListener('hashchange', ()=>yenile());
 
@@ -56,20 +59,23 @@ $('#zilBtn').onclick = e => { e.stopPropagation(); $('#zilPanel').classList.togg
 document.addEventListener('click', e => { if(!e.target.closest('#zilPanel')&&!e.target.closest('#zilBtn')) $('#zilPanel').classList.remove('on'); });
 $('#benSec').innerHTML = `<optgroup label="Türkiye">${Y.filter(trMi).map(y=>`<option value="${y.id}">${esc(y.ad)}</option>`).join('')}</optgroup><optgroup label="Avrupa">${Y.filter(y=>!trMi(y)).map(y=>`<option value="${y.id}">${esc(y.ad)}</option>`).join('')}</optgroup>`;
 $('#benSec').value = D.aktif;
-$('#benSec').onchange = e => { D.aktif=e.target.value; eslesme=null; sihir=null; acikSohbet=null; kaydet(); toast(`Artık <b>${esc(ben().ad)}</b> olarak geziyorsunuz`,'ekip'); yenile(); };
+$('#benSec').onchange = e => { D.aktif=e.target.value; eslesme=null; sihir=null; acikSohbet=null; kaydet(); zilCiz(); toast(`Artık <b>${esc(ben().ad)}</b> olarak geziyorsunuz`,'ekip'); yenile(); };
 $('#sifirla').onclick = e => { e.preventDefault(); if(!confirm('Tüm değişiklikler silinip başlangıç verilerine dönülsün mü?')) return; try{localStorage.removeItem(ANAHTAR);}catch(_){} D=ilkDurum(); eslesme=null; sihir=null; acikSohbet=null; $('#benSec').value=D.aktif; zilCiz(); yenile(); toast('Başlangıç verilerine dönüldü','geri'); };
-const mqDar = matchMedia('(max-width:640px)'); const ypf=()=>{ const s=$('.yp-yazi'); if(s) s.style.display=mqDar.matches?'none':''; }; mqDar.addEventListener('change',ypf); ypf();
 
 /* Canlı akış döngüsü */
 setInterval(()=>{
+  if (document.hidden) return;
   const o = olayUret(); AKIS.unshift(o); if(AKIS.length>40) AKIS.pop();
   const l = $('#akisListe'); if(l){ l.insertAdjacentHTML('afterbegin', olayHTML(o,true)); if(l.children.length>16) l.lastElementChild.remove(); }
   if (aktifHarita && document.body.contains(aktifHarita.svg)) aktifHarita.ping(o.aktor);
   if (aktifKure?.kok.isConnected) aktifKure.ping(o.aktor, o.tip==='kardes'?0xF2C14E:0xffffff);
   $$('small[data-z]').forEach(s=>s.textContent=sureMetin(+s.dataset.z));
 }, 6500);
-setTimeout(()=>bildirimEkle('<b>GAL Colline del Nocciolo</b> sizi “Genç Çiftçi Değişimi 2027” projesine davet etti','proje/genc2027','klasor'), 26000);
+/* Sunumda bildirim akışını göstermek için: açılıştan 26 sn sonra, yalnızca bir kez */
+sonra(26000, () => { if (D.aktif==='menderes' && !D.davetGeldi) { D.davetGeldi = 1; bildirimEkle('<b>GAL Colline del Nocciolo</b> sizi “Genç Çiftçi Değişimi 2027” projesine davet etti','proje/genc2027','klasor'); } });
 
 /* Başlat */
 zilCiz(); navCiz(); yenile();
-setTimeout(()=>$('#splash').classList.add('bitti'), 1700);
+/* Açılış ekranı oturumda bir kez gösterilir */
+{ let ilk = true; try { ilk = !sessionStorage.getItem('yegAcilis'); sessionStorage.setItem('yegAcilis', '1'); } catch(e){}
+  setTimeout(()=>$('#splash').classList.add('bitti'), ilk ? 1200 : 0); }

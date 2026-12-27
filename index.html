@@ -8,13 +8,19 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1729">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fontlar.css">
 <link rel="stylesheet" href="css/uc3.css">
 <link rel="stylesheet" href="css/landing.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/addons/OrbitControls.js">
+<link rel="modulepreload" href="js/3d/kalite.js">
+<link rel="modulepreload" href="js/3d/kure.js">
+<link rel="modulepreload" href="js/3d/salon.js">
+<link rel="preload" href="data/kure.json" as="fetch" crossorigin>
 </head>
 <body>
 
@@ -42,7 +48,7 @@
       <p class="lead r">YEG Kardeş; Türkiye ve Avrupa'daki YEG'lerin tanıştığı, kardeş YEG olduğu, ortak proje kurduğu ve YEGFEST'te buluştuğu platform.</p>
       <div class="eylem r">
         <a class="btn altin buyuk miknatis" href="platform.html">Platformu keşfet <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn hayalet buyuk" href="#ag">Nasıl çalışır?</a>
+        <a class="btn hayalet buyuk" href="#nasil">Nasıl çalışır?</a>
       </div>
       <div class="sayilar r" id="sayilar"></div>
     </div>
@@ -99,7 +105,7 @@
       <div class="salon-rozetler">
         <div><b data-say="12">0</b><span>uluslararası stant</span></div>
         <div><b data-say="3">0</b><span>günlük program</span></div>
-        <div><b data-say="28">0</b><span>ilçe stantı (örnek)</span></div>
+        <div><b data-say="28">0</b><span>ilçe standı (örnek)</span></div>
       </div>
       <div class="salon-not">Sürükleyerek salonu gezin · kamera kendiliğinden tur atar</div>
     </div>
@@ -143,6 +149,7 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/data/veri.js"></script>
+<script src="js/ortak.js"></script>
 <script type="module" src="js/landing.js"></script>
 </body>
 </html>

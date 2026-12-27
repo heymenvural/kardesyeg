@@ -7,6 +7,7 @@
    - Tek örnek sayfalar arasında taşınır (tasi), yeniden kurulmaz
 ===================================================================== */
 import * as THREE from 'three';
+import { Kalite } from './kalite.js';
 
 const R = 1;
 const RAD = Math.PI / 180;
@@ -91,7 +92,7 @@ export class Kure {
 
   kur() {
     const rd = this.rd = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.kalite = new Kalite(rd, () => this.boyut());
     rd.setClearColor(0x000000, 0);
     rd.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none';
     this.kok.appendChild(rd.domElement);
@@ -230,7 +231,8 @@ export class Kure {
   katman(tip, acik) { this.katmanlar[tip] = acik; this.yaylar.forEach(y => { if (y.tip === tip) { y.grup.visible = acik; if (acik) { y.ilerleme = 0; y.t0 = this.zaman; y.gecikme = Math.random() * .4; } } }); }
 
   /* ---------- Ayarlar ve efektler ---------- */
-  ayarla(o = {}) {
+  ayarla(o = {}) { // sayfa değişince önceki sayfanın katman, vurgu ve etiketleri temizlenir
+    Object.keys(this.katmanlar).forEach(t => this.katmanlar[t] = true); this.yaylar.forEach(y => { y.grup.visible = true; }); this.sabitEtiket = null;
     Object.assign(this.o, o);
     if (o.baglar) this.yaylariKur(o.baglar, true);
     if ('ben' in o) this.benimYaylar();
@@ -325,13 +327,16 @@ export class Kure {
   /* ---------- Döngü ---------- */
   boyut() {
     const w = this.kok.clientWidth || 1, h = this.kok.clientHeight || 1;
-    this.rd.setSize(w, h, false); this.kam.aspect = w / h;
+    this.w = w; this.h = h;
+    this.rd.setPixelRatio(this.kalite.oran(w, h)); this.rd.setSize(w, h, false); this.kam.aspect = w / h;
     // dar alanlarda küreyi sığdır
     this.uzakCarpan = w / h < 1 ? Math.min(1.7, 1 / (w / h) * 0.95) : 1;
     this.kam.updateProjectionMatrix();
     if (this.noktaMat) this.noktaMat.uniforms.uOlcek.value = h * this.rd.getPixelRatio() * 0.019;
   }
-  baslat() { if (this.raf || this.yokEdildi) return; this.saat.getDelta(); const d = () => { this.raf = requestAnimationFrame(d); this.kare(); }; this.raf = requestAnimationFrame(d); }
+  /* Küre görünmezken (ör. önünde salon varken) çizimi durdurur */
+  duraklat(d) { this.durak = d; if (d) this.durdur(); else this.baslat(); }
+  baslat() { if (this.raf || this.yokEdildi || this.durak) return; this.saat.getDelta(); const d = () => { this.raf = requestAnimationFrame(d); this.kare(); }; this.raf = requestAnimationFrame(d); }
   durdur() { cancelAnimationFrame(this.raf); this.raf = null; }
   tasi(kap, o) {
     if (this.kok.parentNode !== kap) kap.appendChild(this.kok);
@@ -340,7 +345,9 @@ export class Kure {
   }
   kare() {
     if (!this.kok.isConnected) { this.durdur(); return; }
-    if (this.gorunur === false || document.hidden) return;
+    if (this.gorunur === false) { this.durdur(); return; }
+    if (document.hidden) return;
+    this.kalite.olc();
     const dt = Math.min(this.saat.getDelta(), 0.05); this.zaman += dt; const z = this.zaman;
 
     // dönüş
@@ -406,19 +413,18 @@ export class Kure {
     this.etiketEl ??= new Map();
     const ids = new Set(this.sabitEtiket || []); if (this.o.ben) ids.add(this.o.ben);
     if (this.vurgu) this.vurgu.forEach(i => ids.add(i));
-    const r = this.kok.getBoundingClientRect(), w = new THREE.Vector3();
+    const w = new THREE.Vector3();
     this.etiketEl.forEach((el, id) => { if (!ids.has(id)) { el.remove(); this.etiketEl.delete(id); } });
     ids.forEach(id => {
       const m = this.isaret.get(id); if (!m) return;
       let el = this.etiketEl.get(id);
       if (!el) { el = document.createElement('div'); el.className = 'kure-etiket' + (id === this.o.ben ? ' ben' : ''); el.textContent = m.y.ad; this.etiketKat.appendChild(el); this.etiketEl.set(id, el); }
       m.tepe.getWorldPosition(w);
-      const gor = this.yuzuk(m.g) && z_ok(m);
+      const gor = this.yuzuk(m.g) && m.simdiYuk > 0.01;
       const p = w.project(this.kam);
-      el.style.transform = `translate(${(p.x * 0.5 + 0.5) * r.width}px, ${(-p.y * 0.5 + 0.5) * r.height}px) translate(-50%, -140%)`;
+      el.style.transform = `translate(${(p.x * 0.5 + 0.5) * this.w}px, ${(-p.y * 0.5 + 0.5) * this.h}px) translate(-50%, -140%)`;
       el.style.opacity = gor ? 1 : 0;
     });
-    function z_ok(m) { return m.simdiYuk > 0.01; }
   }
   yokEt() {
     this.yokEdildi = true; this.durdur(); this.ro.disconnect(); this.io.disconnect();

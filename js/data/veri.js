@@ -115,21 +115,26 @@ const yeg = id => YM[id];
 
 const BAGLAR = [['menderes','evia'],['menderes','higueras'],['goller','lavande'],['goller','rosevalley'],['karadeniz','langhe'],['kazdag','lesvos'],['kapadokya','cantal'],['trakya','rosevalley'],['firat','obstland'],['antep','salento'],['toros','zagora'],['salento','lesvos'],['miodu','transilvania'],['castanheiro','connemara'],['campina','higueras'],['almtal','kalix'],['firat','campina']];
 
+/* Tarihler açılış gününe göre hesaplanır; prototip hiçbir zaman "geçmiş" tarih göstermez. */
+const AY_AD = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const gunSonra = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+const tarihYaz = n => { const d = gunSonra(n); return `${d.getDate()} ${AY_AD[d.getMonth()]} ${d.getFullYear()}`; };
+
 const PROGRAMLAR = ['LEADER ulusötesi işbirliği','Erasmus+ · Gençlik değişimi','Erasmus+ · Küçük ölçekli ortaklık','Avrupa Dayanışma Programı','Horizon Europe · Küme 6','Ortak finansman (kendi bütçeler)'];
 const PR = [
-  {id:'fignet',ad:'FIG-NET · Akdeniz İncir Değer Zinciri Ağı',lider:'menderes',ortak:['evia','higueras'],aranan:2,aranProfil:'İtalya veya Portekiz\'den incir ya da kurutulmuş meyve üreten YEG',program:'LEADER ulusötesi işbirliği',butce:240000,sure:24,durum:'ortak',son:'15 Ocak 2027',tarih:'12 gün önce',etiket:['incir','coğrafi işaret','kadın üreticiler'],
+  {id:'fignet',ad:'FIG-NET · Akdeniz İncir Değer Zinciri Ağı',lider:'menderes',ortak:['evia','higueras'],aranan:2,aranProfil:'İtalya veya Portekiz\'den incir ya da kurutulmuş meyve üreten YEG',program:'LEADER ulusötesi işbirliği',butce:240000,sure:24,durum:'ortak',son:tarihYaz(38),tarih:'12 gün önce',etiket:['incir','coğrafi işaret','kadın üreticiler'],
    ozet:'Akdeniz\'in dört bir yanındaki incir üreticisi YEG\'leri ortak bir kalite standardı, kurutma ve depolama pilotları ve ortak pazar erişimi etrafında buluşturan iki yıllık iş birliği.',
    hedef:['Ortak kuru incir kalite ve sınıflandırma standardı','Üç ülkede güneş enerjili kurutma pilotu','Kadın kooperatifleri için ortak ambalaj ve marka','Avrupa fuarlarında ortak stant'],
    ip:[['Ortak kalite standardı',1,6],['Kurutma ve depolama pilotları',4,14],['Ortak marka ve pazar erişimi',10,22],['Yaygınlaştırma ve festival',1,24]],
    dag:[['Personel',32],['Seyahat ve toplantı',18],['Pilot ekipman',28],['Tanıtım',14],['Yönetim',8]],
    yorum:[['evia','Kalite standardı iş paketini Eğriboz kooperatifimiz yürütebilir. Sınıflandırma tablolarımızı paylaşıyorum.','2 gün önce'],['higueras','Güneş enerjili kurutma pilotu için Extremadura\'da iki köy hazır. Bütçe kalemini birlikte netleştirelim.','1 gün önce']]},
-  {id:'genc2027',ad:'Genç Çiftçi Değişimi 2027',lider:'langhe',ortak:['karadeniz','transilvania'],aranan:2,aranProfil:'Genç üretici ağı olan, 18–30 yaş katılımcı gönderebilecek YEG',program:'Erasmus+ · Gençlik değişimi',butce:68000,sure:12,durum:'ortak',son:'20 Şubat 2027',tarih:'5 gün önce',etiket:['gençlik','fındık','kırsal turizm'],
+  {id:'genc2027',ad:'Genç Çiftçi Değişimi 2027',lider:'langhe',ortak:['karadeniz','transilvania'],aranan:2,aranProfil:'Genç üretici ağı olan, 18–30 yaş katılımcı gönderebilecek YEG',program:'Erasmus+ · Gençlik değişimi',butce:68000,sure:12,durum:'ortak',son:tarihYaz(52),tarih:'5 gün önce',etiket:['gençlik','fındık','kırsal turizm'],
    ozet:'Dört ülkeden 40 genç üreticinin Piemonte ve Rize\'de buluştuğu, fındık ve çay bahçelerinde yan yana çalıştığı iki haftalık değişim programı.',
    hedef:['40 genç üretici, 4 ülke','İki ev sahibi bölgede uygulamalı atölyeler','Genç girişim fikirleri için ortak mentorluk'],
    ip:[['Hazırlık ve katılımcı seçimi',1,4],['Piemonte buluşması',5,6],['Rize buluşması',8,9],['Takip ve yaygınlaştırma',9,12]],
    dag:[['Seyahat',38],['Organizasyon',34],['Kapsayıcılık desteği',10],['Hazırlık ziyareti',8],['Yaygınlaştırma',10]],
    yorum:[['karadeniz','Rize ayağı için yayla evlerimizden ikisini ayırdık, Ağustos sonu uygun.','3 gün önce']]},
-  {id:'rotalar',ad:'Lavanta ve Gül Rotaları',lider:'lavande',ortak:['goller','rosevalley'],aranan:1,aranProfil:'Hırvatistan veya Yunanistan\'dan lavanta/aromatik bitki bölgesi',program:'LEADER ulusötesi işbirliği',butce:150000,sure:18,durum:'ortak',son:'1 Mart 2027',tarih:'3 hafta önce',etiket:['lavanta','gül','kırsal turizm'],
+  {id:'rotalar',ad:'Lavanta ve Gül Rotaları',lider:'lavande',ortak:['goller','rosevalley'],aranan:1,aranProfil:'Hırvatistan veya Yunanistan\'dan lavanta/aromatik bitki bölgesi',program:'LEADER ulusötesi işbirliği',butce:150000,sure:18,durum:'ortak',son:tarihYaz(61),tarih:'3 hafta önce',etiket:['lavanta','gül','kırsal turizm'],
    ozet:'Provence, Isparta ve Kazanlak çevresindeki çiçek tarlalarını ortak bir kültür rotası, dijital rehber ve hasat festivalleri takvimiyle birbirine bağlayan proje.',
    hedef:['Üç ülkede işaretlenmiş köy rotaları','Çok dilli dijital rota rehberi','Ortak hasat festivali takvimi'],
    ip:[['Rota envanteri',1,5],['Dijital rehber',4,12],['Pilot turlar',9,16],['Festival takvimi',12,18]],
@@ -141,7 +146,7 @@ const PR = [
    ip:[['Saha tasarımı',1,6],['Pilot uygulamalar',6,30],['Veri analizi',12,34],['Aktarım ve politika önerileri',24,36]],
    dag:[['Araştırma personeli',48],['Saha uygulamaları',22],['Seyahat',10],['Ekipman',12],['Yaygınlaştırma',8]],
    yorum:[['toros','Toros yaylalarında 4 pilot köy için muhtarlıklarla ön görüşme yaptık.','5 gün önce']]},
-  {id:'akademi',ad:'Kırsal Kadın Üretici Akademisi',lider:'kapadokya',ortak:['higueras'],aranan:2,aranProfil:'Kadın kooperatifleriyle çalışan, eğitmen gönderebilecek YEG',program:'Erasmus+ · Küçük ölçekli ortaklık',butce:60000,sure:18,durum:'ortak',son:'5 Mart 2027',tarih:'4 gün önce',etiket:['kadın üreticiler','eğitim','el dokuması'],
+  {id:'akademi',ad:'Kırsal Kadın Üretici Akademisi',lider:'kapadokya',ortak:['higueras'],aranan:2,aranProfil:'Kadın kooperatifleriyle çalışan, eğitmen gönderebilecek YEG',program:'Erasmus+ · Küçük ölçekli ortaklık',butce:60000,sure:18,durum:'ortak',son:tarihYaz(66),tarih:'4 gün önce',etiket:['kadın üreticiler','eğitim','el dokuması'],
    ozet:'Kadın üreticiler için pazarlama, ürün fiyatlandırma ve dijital satış üzerine çok dilli bir eğitim programı ve mentorluk ağı.',
    hedef:['6 modüllük eğitim seti','30 kadın üretici için mentorluk','Ortak çevrim içi vitrin'],
    ip:[['Müfredat',1,5],['Pilot eğitimler',5,12],['Mentorluk',8,16],['Değerlendirme',15,18]],
@@ -159,7 +164,7 @@ const PR = [
    ip:[['Planlama',1,2],['Midilli ziyareti',3,4],['Kazdağları ziyareti',6,7],['Ortak tadım günü',8,10]],
    dag:[['Seyahat',45],['Organizasyon',30],['Tanıtım',15],['Diğer',10]],
    yorum:[]},
-  {id:'kestane',ad:'Kestane Mirası Belgesel Serisi',lider:'castanheiro',ortak:['karadeniz'],aranan:1,aranProfil:'Kestane üreten ve genç gönüllü ağırlayabilecek YEG',program:'Avrupa Dayanışma Programı',butce:34000,sure:12,durum:'ortak',son:'10 Şubat 2027',tarih:'9 gün önce',etiket:['kestane','gençlik','belgesel'],
+  {id:'kestane',ad:'Kestane Mirası Belgesel Serisi',lider:'castanheiro',ortak:['karadeniz'],aranan:1,aranProfil:'Kestane üreten ve genç gönüllü ağırlayabilecek YEG',program:'Avrupa Dayanışma Programı',butce:34000,sure:12,durum:'ortak',son:tarihYaz(45),tarih:'9 gün önce',etiket:['kestane','gençlik','belgesel'],
    ozet:'Genç gönüllülerin üç ülkede kestane ormanlarını, hasat geleneğini ve ustaları belgeleyerek kısa filmler ürettiği dayanışma projesi.',
    hedef:['3 ülkede kısa belgesel','12 genç gönüllü','Köylerde açık hava gösterimleri'],
    ip:[['Hazırlık',1,3],['Çekimler',4,9],['Kurgu',8,11],['Gösterimler',11,12]],
@@ -185,12 +190,16 @@ const CEVAP = {
   tr:['Mesajın için teşekkürler! Ekiple konuşup bu hafta içinde dönüş yapıyorum.',null]
 };
 const DIL_AD = {en:'İngilizce',fr:'Fransızca',it:'İtalyanca',es:'İspanyolca',de:'Almanca',tr:'Türkçe'};
+/* "İngilizceye / Fransızcaya", "İngilizceden / Fransızcadan" */
+const ince = ad => /[eiöü][^aıouâ]*$/i.test(ad);
+const dile = dk => { const ad = DIL_AD[dk] || DIL_AD.en; return ad + (ince(ad) ? 'ye' : 'ya'); };
+const dilden = dk => { const ad = DIL_AD[dk] || DIL_AD.en; return ad + (ince(ad) ? 'den' : 'dan'); };
 
 const ETKINLIK = [
-  {g:'18',a:'Kas',ad:'Çevrim içi tanışma: Ulusötesi işbirliği nasıl kurulur?',d:'15:00 TSİ · 26 YEG kayıtlı'},
-  {g:'24',a:'Kas',ad:'FIG-NET ortak toplantısı',d:'11:00 TSİ · Video görüşme'},
-  {g:'03',a:'Ara',ad:'YEGFEST uluslararası katılım koordinasyonu',d:'14:00 TSİ · Ankara + çevrim içi'},
-  {g:'12',a:'Ara',ad:'Erasmus+ gençlik değişimi başvuru atölyesi',d:'10:30 TSİ · Çevrim içi'}
+  {gun:5,ad:'Çevrim içi tanışma: Ulusötesi işbirliği nasıl kurulur?',d:'15:00 TSİ · 26 YEG kayıtlı'},
+  {gun:11,ad:'FIG-NET ortak toplantısı',d:'11:00 TSİ · Video görüşme'},
+  {gun:19,ad:'YEGFEST uluslararası katılım koordinasyonu',d:'14:00 TSİ · Ankara + çevrim içi'},
+  {gun:28,ad:'Erasmus+ gençlik değişimi başvuru atölyesi',d:'10:30 TSİ · Çevrim içi'}
 ];
 
 const URUN_EMOJI = {'incir':'🟣','zeytinyağı':'🫒','kestane':'🌰','keçi peyniri':'🧀','peynir':'🧀','beyaz peynir':'🧀','şifalı bitkiler':'🌿','bal':'🍯','harnup':'🌿','çay':'🍵','fındık':'🌰','üzüm':'🍇','şarap':'🍇','pekmez':'🍯','el dokuması':'🧶','yün dokuma':'🧶','kayısı':'🍑','ceviz':'🌰','gül':'🌹','lavanta':'💜','elma':'🍎','tahıl':'🌾','fıstık':'🥜','bakır işi':'🔨','portakal':'🍊','deniz tuzu':'🧂','deniz ürünleri':'🐟','meyve suyu':'🧃','yaban mersini':'🫐','ahşap işi':'🪵'};

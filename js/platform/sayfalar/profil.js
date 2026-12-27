@@ -11,7 +11,7 @@ SAYFALAR.yeg = (id) => {
         <div class="cam" style="position:absolute;right:16px;top:16px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center">${ik('pin',14)} ${esc(y.yer)}</div></div>
       <div class="profil-kafa">
         ${av(y,'b')}
-        <div class="bilgi"><h1 style="font-size:26px">${esc(y.ad)}</h1><div class="soluk">${esc(y.ulke)} · ${y.kur}'ten beri LEADER YEG'i · ${y.uye} üye</div></div>
+        <div class="bilgi"><h1 style="font-size:26px">${esc(y.ad)}</h1><div class="soluk">${esc(y.ulke)} · ${y.kur} yılından beri LEADER YEG'i · ${y.uye} üye</div></div>
         <div class="eylem">${kendim?'<span class="cip ok">Sizin profiliniz</span>':`
           ${kardesMi(id)?`<button class="btn yesil">${ik('tik',16)} Kardeş YEG</button>`:tek?`<button class="btn cizgi" disabled>${ik('saat',16)} Teklif gönderildi</button>`:`<button class="btn altin" onclick="teklifModal('${id}')">${ik('bag',16)} Kardeş YEG ol</button>`}
           <button class="btn cizgi" onclick="mesajBaslat('${id}')">${ik('mesaj',16)} Mesaj</button>
@@ -30,7 +30,7 @@ function profilIcerik(y){
   if (profilSekme==='ekip') { const ek=[y.kisi,['Yönetim kurulu başkanı','Yönetim kurulu'],['Mali işler sorumlusu','Muhasebe'],['Saha animatörü','Saha ekibi']];
     const adlar = {TR:['Ahmet Kaya','Fatma Şahin','Ali Çelik'],FR:['Sophie Bernard','Luc Moreau','Nadia Faure'],IT:['Paolo Ricci','Sara Greco','Luca Marino'],ES:['Carmen López','Pablo Sanz','Elena Gil'],PT:['João Silva','Ana Costa','Rui Lopes'],GR:['Dimitris Kostas','Maria Nikolaou','Yannis Georgiou'],BG:['Ivan Dimitrov','Elena Georgieva','Petar Kolev'],RO:['Ioana Rusu','Mihai Stan','Ana Moldovan'],HR:['Marko Horvat','Ana Kovač','Luka Babić'],PL:['Piotr Wiśniewski','Anna Kowalska','Tomasz Lewandowski'],AT:['Maria Gruber','Thomas Bauer','Lisa Wagner'],DE:['Jonas Schmidt','Laura Fischer','Felix Becker'],IE:['Seán Murphy','Aoife Byrne','Ciarán Walsh'],SE:['Karin Johansson','Lars Nilsson','Sara Berg']}[y.kod];
     return `<div class="kart pad" style="max-width:640px">${ek.map((e,i)=>{const ad=i?adlar[i-1]:e[0];return `<div class="ekip"><div class="kisi" style="background:hsl(${(y.h+i*50)%360} 35% 45%)">${bas(ad)}</div><div style="flex:1"><b>${esc(ad)}</b><div class="soluk k12">${esc(i?e[0]:e[1])}</div></div>${i===0&&!kendim?`<button class="btn cizgi k" onclick="mesajBaslat('${y.id}')">${ik('mesaj',14)} Yaz</button>`:''}</div>`;}).join('')}<p class="soluk k12" style="margin:12px 0 0">Kişiler kurgusaldır.</p></div>`; }
-  return `<div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)" id="pIzgara">
+  return `<div class="grid" id="pIzgara">
     <div class="grid" style="align-content:start">
       <div class="kart pad rise"><h2 style="margin-bottom:10px">Hakkında</h2><p style="margin:0 0 14px">${esc(y.hak)}</p>
         <h3 style="margin-bottom:8px">Öncelikler</h3>${y.onc.map(o=>`<span class="cip o ${!kendim&&b.onc.includes(o)?'ok':''}">${esc(o)}</span>`).join('')}
@@ -47,8 +47,7 @@ function profilIcerik(y){
 SAYFALAR.yeg.sonra = (id) => {
   const y = yeg(id); if(!y) return;
   const kur = () => {
-    const pi=$('#pIzgara'); if(pi && matchMedia('(max-width:900px)').matches) pi.style.gridTemplateColumns='1fr';
-    if ($('#pHarita')) { const h=new Harita($('#pHarita'),{kontrol:false,lejant:false,sadece:[id,...kardesleri(id)]}); const [x,yy]=MAP.pts[id]; h.setVB([x-260,yy-110,520,302],false); }
+    if ($('#pHarita')) { const h=new Harita($('#pHarita'),{kontrol:false,lejant:false,sadece:[id,...kardesleri(id)]}); h.odak(id, 520, false); }
     canlandir($('#pIcerik'));
   };
   $$('#pSek button').forEach(bt=>bt.onclick=()=>{ profilSekme=bt.dataset.s; $$('#pSek button').forEach(x=>x.classList.toggle('on',x===bt)); $('#pIcerik').innerHTML=profilIcerik(y); kur(); });

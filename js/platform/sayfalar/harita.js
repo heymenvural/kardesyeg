@@ -13,7 +13,7 @@ SAYFALAR.harita.sonra = () => {
   let H;
   if (haritaMod === '3d') {
     H = { filtre: f => KURE?.vurgula(Y.filter(f).map(y=>y.id).length===Y.length ? null : Y.filter(f).map(y=>y.id)), katman: (t,a) => KURE?.katman(t,a), odak: id => KURE?.odak(id, 2.1) };
-    kureKur(kap, { onSec: id => detay(id) }).then(k => k && !YUMUSAK && k.ucus(44, 16, 3.3));
+    kureKur(kap, { onSec: id => detay(id), tekerlekYok: false }).then(k => k && !YUMUSAK && k.ucus(44, 16, 3.3));
   } else { aktifHarita = H = new Harita(kap, {vb:[0,40,1000,620], proje:true, onSec:id=>detay(id)}); }
   kap.insertAdjacentHTML('beforeend', `
     <div class="harita-ust">

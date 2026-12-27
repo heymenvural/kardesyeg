@@ -1,7 +1,7 @@
 /* ---------- Projeler ---------- */
 function projeKart(p,i=0){
-  const o = projeOrtaklari(p), top = o.length+1+p.aranan, lider = yeg(p.lider);
-  const slot = Math.max(0, p.aranan - Object.entries(D.basvuru).filter(([k,v])=>k.startsWith(p.id+'|')&&v==='ortak').length);
+  const o = projeOrtaklari(p), lider = yeg(p.lider);
+  const slot = bosYer(p);
   return `<div class="kart pk rise" style="--i:${Math.min(i,10)}" onclick="git('proje/${p.id}')">
     <div class="satir arasi"><span class="durum ${p.durum}">${DURUM_AD[p.durum]}</span><span class="soluk k12">${esc(p.tarih)}</span></div>
     <div><h3>${esc(p.ad)}</h3><div class="soluk k12" style="margin-top:4px">${esc(p.program)}</div></div>
@@ -44,7 +44,7 @@ SAYFALAR.proje = (id) => {
   const p = proje(id); if(!p) return SAYFALAR.projeler();
   const lider = yeg(p.lider), o = projeOrtaklari(p), b = D.aktif, bv = D.basvuru[p.id+'|'+b];
   const benimMi = p.lider===b || o.includes(b);
-  const slot = Math.max(0, p.aranan - Object.entries(D.basvuru).filter(([k,v])=>k.startsWith(p.id+'|')&&v==='ortak').length);
+  const slot = bosYer(p);
   const yorumlar = [...p.yorum.map(([y,m,z])=>({y,m,z})), ...(D.yorumEk[p.id]||[])];
   let acc=0; const C=2*Math.PI*54;
   const donut = p.dag.map(([k,v],i)=>{ const s=`<circle r="54" cx="70" cy="70" fill="none" stroke="${BUTCE_RENK[i%6]}" stroke-width="22" stroke-dasharray="0 ${C}" data-d="${v/100*C} ${C}" stroke-dashoffset="${-acc/100*C}" style="transition:stroke-dasharray 1s ${i*.12}s var(--ease)"/>`; acc+=v; return s; }).join('');
@@ -64,7 +64,7 @@ SAYFALAR.proje = (id) => {
           ${p.lider!==b?`<button class="btn cizgi" onclick="mesajBaslat('${p.lider}')">${ik('mesaj',16)} Liderle yazış</button>`:''}</div>
       </div>
     </div>
-    <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start" id="pjIzgara">
+    <div class="grid" id="pjIzgara">
       <div class="grid">
         <div class="kart pad rise"><h2 style="margin-bottom:10px">Özet</h2><p style="margin:0 0 14px">${esc(p.ozet)}</p><h3 style="margin-bottom:8px">Hedefler</h3>
           ${p.hedef.map(h=>`<div class="satir" style="align-items:flex-start;margin-bottom:6px"><span style="color:var(--yesil);margin-top:2px">${ik('tik',16)}</span><span>${esc(h)}</span></div>`).join('')}
@@ -92,16 +92,15 @@ SAYFALAR.proje = (id) => {
 function yorumHTML(c, yeni){ const y=yeg(c.y); return `<div class="yorum ${yeni?'yeni':''}">${avS(y)}<div style="flex:1"><div class="satir" style="gap:8px"><b style="font-size:13.5px">${esc(y.ad)}</b><span class="soluk k12">${esc(c.z)}</span></div><p style="margin:4px 0 0;font-size:13.5px">${esc(c.m)}</p></div></div>`; }
 SAYFALAR.proje.sonra = (id) => {
   const p = proje(id); if(!p) return;
-  const g=$('#pjIzgara'); if(matchMedia('(max-width:1000px)').matches) g.style.gridTemplateColumns='1fr';
-  const ids=[p.lider,...projeOrtaklari(p)];
+  const ids=[p.lider,...projeOrtaklari(p)].filter(i=>MAP.pts[i]);
   const h = new Harita($('#pjHarita'),{kardes:false,proje:true,kontrol:false,lejant:false,sadece:ids});
-  const xs=ids.map(i=>MAP.pts[i][0]), ys=ids.map(i=>MAP.pts[i][1]); const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
-  const w=Math.max(260,(maxx-minx)*1.5), cx=(minx+maxx)/2, cy=(miny+maxy)/2; h.setVB([cx-w/2,cy-w*.29,w,w*.58],false);
+  if (ids.length) { const xs=ids.map(i=>MAP.pts[i][0]), ys=ids.map(i=>MAP.pts[i][1]); const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const w=Math.max(260,(maxx-minx)*1.5), cx=(minx+maxx)/2, cy=(miny+maxy)/2; h.setVB([cx-w/2,cy-w*.29,w,w*.58],false); }
   setTimeout(()=>$$('#donut circle').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.d)),200);
   $('#yorumGonder').onclick = () => { const m=$('#yorumGir').value.trim(); if(!m) return; const c={y:D.aktif,m,z:'şimdi'};
     (D.yorumEk[p.id]=D.yorumEk[p.id]||[]).push(c); kaydet(); const kap=$('#yorumlar'); if(kap.querySelector('p.soluk')) kap.innerHTML=''; kap.insertAdjacentHTML('beforeend',yorumHTML(c,true)); $('#yorumGir').value='';
     toast('Yorumunuz projeye eklendi','mesaj');
-    if (p.lider!==D.aktif) setTimeout(()=>{ const r={y:p.lider,m:'Teşekkürler, çok faydalı! Bir sonraki ortak toplantısında bu konuyu gündeme alalım.',z:'şimdi'}; (D.yorumEk[p.id]=D.yorumEk[p.id]||[]).push(r); kaydet(); const k2=$('#yorumlar'); if(k2) k2.insertAdjacentHTML('beforeend',yorumHTML(r,true)); }, 2600);
+    if (p.lider!==D.aktif) sonra(2600, ()=>{ const r={y:p.lider,m:'Teşekkürler, çok faydalı! Bir sonraki ortak toplantısında bu konuyu gündeme alalım.',z:'şimdi'}; (D.yorumEk[p.id]=D.yorumEk[p.id]||[]).push(r); kaydet(); if(kap.isConnected) kap.insertAdjacentHTML('beforeend',yorumHTML(r,true)); });
   };
 };
 function basvurModal(pid){
@@ -113,11 +112,12 @@ function basvurModal(pid){
     <label class="alan" style="margin-bottom:12px">Katkınız<textarea>${esc(b.ad)} olarak ${b.urun.slice(0,2).join(' ve ')} üreticilerimizle pilot bölge olabilir, ${b.onc[0]} alanındaki deneyimimizi projeye taşıyabiliriz.</textarea></label>
     <label class="alan">Tahmini eş finansman payınız (€)<input type="number" value="${Math.round(p.butce/(projeOrtaklari(p).length+2)/1000)*1000}"></label>`,
     eylem:`<button class="btn cizgi" data-kapat>Vazgeç</button><button class="btn altin" id="bGonder">${ik('gonder',16)} Başvuruyu gönder</button>`});
-  $('#bGonder',m.el).onclick = () => { m.kapat(); D.basvuru[pid+'|'+D.aktif]='bekliyor'; kaydet(); yenile(true);
-    toast(`Başvurunuz <b>${esc(lider.ad)}</b>'e iletildi`,'gonder');
-    setTimeout(()=>{ D.basvuru[pid+'|'+D.aktif]='ortak'; kaydet(); konfeti(); toast(`🎉 “${esc(p.ad)}” projesine <b>ortak olarak kabul edildiniz</b>`,'klasor');
-      bildirimEkle(`<b>${esc(lider.ad)}</b> sizi “${esc(p.ad)}” projesine ortak olarak kabul etti`,'proje/'+pid,'klasor');
-      AKIS.unshift({tip:'proje',metin:`<b data-y="${D.aktif}">${esc(ben().ad)}</b> <b data-p="${pid}">“${esc(p.ad)}”</b> projesine ortak oldu`,z:Date.now()}); yenile(true); }, 4200);
+  $('#bGonder',m.el).onclick = () => { m.kapat(); const kim=D.aktif; D.basvuru[pid+'|'+kim]='bekliyor'; kaydet(); yenile(true);
+    toast(`Başvurunuz iletildi: <b>${esc(lider.ad)}</b>`,'gonder');
+    sonra(4200, ()=>{ D.basvuru[pid+'|'+kim]='ortak'; kaydet();
+      if(kim===D.aktif){ konfeti(); toast(`🎉 “${esc(p.ad)}” projesine <b>ortak olarak kabul edildiniz</b>`,'klasor'); }
+      bildirimEkle(`<b>${esc(lider.ad)}</b> sizi “${esc(p.ad)}” projesine ortak olarak kabul etti`,'proje/'+pid,'klasor',kim);
+      AKIS.unshift({tip:'proje',metin:`<b data-y="${kim}">${esc(b.ad)}</b> <b data-p="${pid}">“${esc(p.ad)}”</b> projesine ortak oldu`,z:Date.now()}); if(kim===D.aktif) yenileSessiz(); });
   };
 }
 

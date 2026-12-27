@@ -6,21 +6,11 @@ import { Kure } from './3d/kure.js';
 import { Salon } from './3d/salon.js';
 
 const { Y, YM, BAGLAR, PR, URUN_EMOJI, ANKARA } = window.VERI;
-const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const tr = y => y.kod === 'TR';
-const renk = y => tr(y) ? `hsl(${y.h} 42% 32%)` : `hsl(${y.h} 46% 40%)`;
 const av = y => `<div class="av" style="background:${renk(y)}">${y.kisa}<i>${y.kod}</i></div>`;
 const avS = y => `<div class="av" style="background:${renk(y)}">${y.kisa}</div>`;
 const gsap = window.gsap, ST = window.ScrollTrigger;
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function puan(a, b) {
-  const ou = b.urun.filter(u => a.urun.includes(u)), oo = b.onc.filter(o => a.onc.includes(o));
-  const pu = Math.min(1, ou.length / Math.min(a.urun.length, b.urun.length)), po = Math.min(1, oo.length / Math.min(a.onc.length, b.onc.length));
-  const dil = b.dil.some(d => a.dil.includes(d));
-  return { p: Math.max(18, Math.min(98, Math.round(100 * (0.48 * pu + 0.3 * po + 0.14 * (a.kod !== b.kod) + 0.08 * dil)))), ou, oo };
-}
 const halka = (p, boy = 48) => { const r = (boy - 6) / 2, c = 2 * Math.PI * r, rk = p >= 75 ? '#5E8C4A' : p >= 55 ? '#C9A227' : '#2E78C7';
   return `<div class="halka"><svg width="${boy}" height="${boy}"><circle cx="${boy / 2}" cy="${boy / 2}" r="${r}" stroke="#E2DBC6" stroke-width="5" fill="none"/><circle class="y" cx="${boy / 2}" cy="${boy / 2}" r="${r}" stroke="${rk}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-h="${c * (1 - p / 100)}"/></svg><span>%${p}</span></div>`; };
 
@@ -37,7 +27,7 @@ $('#yegSerit').innerHTML = satir(Y.slice(0, yarim)) + satir(Y.slice(yarim), true
 const MV = YM.menderes;
 const adaylar = ['evia', 'higueras', 'salento'].map(id => ({ y: YM[id], ...puan(MV, YM[id]) })).sort((a, b) => b.p - a.p);
 $('#eslesMock').innerHTML = `<div class="bas">${av(MV)}<div><h4>${esc(MV.ad)}</h4><small>için en iyi kardeş adayları</small></div></div>
-  ${adaylar.map((a, i) => `<div class="esl">${avS(a.y)}<div class="ad"><b>${esc(a.y.ad)}</b><span>${esc(a.ou.join(', ') || a.oo.join(', '))} · ${esc(a.y.ulke)}</span></div>${halka(a.p)}<a class="btn altin" href="platform.html#yeg/${a.y.id}">${i ? 'Teklif' : 'Kardeş ol'}</a></div>`).join('')}`;
+  ${adaylar.map(a => `<div class="esl">${avS(a.y)}<div class="ad"><b>${esc(a.y.ad)}</b><span>${esc(a.ou.join(', ') || a.oo.join(', '))} · ${esc(a.y.ulke)}</span></div>${halka(a.p)}<a class="btn altin" href="platform.html#yeg/${a.y.id}">Profili aç</a></div>`).join('')}`;
 
 const P = PR.find(p => p.id === 'fignet'), PR_RENK = ['#1F3A5F', '#C9A227', '#2E78C7', '#5E8C4A'];
 $('#projeMock').innerHTML = `<div class="bas" style="justify-content:space-between"><span class="cip">● Ortak aranıyor</span><small>${esc(P.program)}</small></div>
@@ -73,6 +63,13 @@ if (destek) {
   kure.ucus(30, 24, 4.2);
 }
 
+/* Salon ekrandayken küre soldurulur ve çizimi durdurulur */
+let gizleT = null;
+function kureGizle(g) {
+  $('#kureSabit').classList.toggle('gizli', g); clearTimeout(gizleT);
+  if (g) gizleT = setTimeout(() => kure?.duraklat(true), 1000); else kure?.duraklat(false);
+}
+
 let zaman = [], pingDongu = null;
 const temizle = () => { zaman.forEach(clearTimeout); zaman = []; clearInterval(pingDongu); pingDongu = null; };
 const sonra = (ms, f) => zaman.push(setTimeout(f, ms));
@@ -80,7 +77,7 @@ let sonSahne = null;
 function sahne(ad) {
   if (ad === sonSahne) return; sonSahne = ad;
   $$('.ust-nav nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + ({ ag: 'ag', esles: 'eslesme', proje: 'projeler', fest: 'festival', fon: 'finansman' }[ad])));
-  const kap = $('#kureSabit'); kap.classList.toggle('soluk', ad === 'fon' || ad === 'son'); if (ad !== 'fest') kap.classList.remove('gizli');
+  const kap = $('#kureSabit'); kap.classList.toggle('soluk', ad === 'fon' || ad === 'son'); if (ad !== 'fest') kureGizle(false);
   if (!kure) return;
   temizle(); kure.radarDur(); kure.etiketle([]); kure.vurgula(null); kure.o.ben = null; kure.o.otoDon = true;
   if (ad === 'giris' || ad === 'son') {
@@ -100,7 +97,7 @@ function sahne(ad) {
     kure.yaylariKur(PROJE, true); kure.benimYaylar(); kure.ucus(44, 12, 3.0);
     kure.etiketle([...new Set(PR.map(p => p.lider))].slice(0, 5));
   } else if (ad === 'fest') {
-    const dis = Y.filter(y => !tr(y)).map(y => [y.id, 'ankara', 'fest']), ic = Y.filter(tr).map(y => [y.id, 'ankara', 'fest']);
+    const dis = Y.filter(y => !trMi(y)).map(y => [y.id, 'ankara', 'fest']), ic = Y.filter(trMi).map(y => [y.id, 'ankara', 'fest']);
     kure.yaylariKur([...dis, ...ic], true); kure.ucus(42, 20, 3.0);
   } else if (ad === 'fon') {
     kure.yaylariKur([...KARDES, ...PROJE], false); kure.benimYaylar(); kure.ucus(28, 22, 4.4);
@@ -113,20 +110,15 @@ function salonKur() {
   if (salon || !destek) return;
   const atama = [['lavande', 0], ['evia', 1], ['langhe', 2], ['salento', 3], ['rosevalley', 5], ['higueras', 6], ['miodu', 9]];
   salon = new Salon($('#salonSahne'), {
-    otoTur: false, insan: matchMedia('(max-width:900px)').matches ? 40 : 75, zoom: false,
-    stantlar: atama.map(([id, i]) => { const y = YM[id]; return { i, yeg: { id, ad: y.ad, kisa: y.kisa, kod: y.kod, ulke: y.ulke, renkHex: `hsl(${y.h}, 46%, 40%)` } }; })
+    zoom: false,
+    stantlar: atama.map(([id, i]) => ({ i, yeg: salonYeg(YM[id]) }))
   });
   salon.tur();
   // açılışta bir stant atama gösterisi
-  setTimeout(() => { const y = YM.campina; salon.stantAta(10, { id: y.id, ad: y.ad, kisa: y.kisa, kod: y.kod, ulke: y.ulke, renkHex: `hsl(${y.h}, 46%, 40%)` }); setTimeout(() => salon.tur(), 4500); }, 7000);
+  setTimeout(() => { salon.stantAta(10, salonYeg(YM.campina)); setTimeout(() => salon.tur(), 4500); }, 7000);
 }
 
 /* ---------- Animasyonlar ---------- */
-function sayac(el) {
-  const h = +el.dataset.say, t0 = performance.now();
-  const f = t => { const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(h * e).toLocaleString('tr-TR'); if (p < 1) requestAnimationFrame(f); };
-  requestAnimationFrame(f);
-}
 function halkalar(k) { $$('circle.y', k).forEach(c => c.style.strokeDashoffset = c.dataset.h); }
 
 // başlık kelime kelime
@@ -141,7 +133,7 @@ if (gsap && ST && !azHareket) {
   $$('[data-sahne]').forEach(s => ST.create({ trigger: s, start: 'top 55%', end: 'bottom 45%', onToggle: self => self.isActive && sahne(s.dataset.sahne) }));
   ST.create({ trigger: '.nasil', start: 'top 55%', end: 'bottom 45%', onToggle: self => self.isActive && sahne('son') });
   ST.create({ trigger: '.son-cagri', start: 'top 55%', onToggle: self => self.isActive && sahne('son') });
-  ST.create({ trigger: '#salonSahne', start: 'top 70%', end: 'bottom 30%', onEnter: () => { salonKur(); $('#kureSabit').classList.add('gizli'); $$('#salonSahne [data-say]').forEach(sayac); }, onEnterBack: () => $('#kureSabit').classList.add('gizli'), onLeave: () => $('#kureSabit').classList.remove('gizli'), onLeaveBack: () => $('#kureSabit').classList.remove('gizli') });
+  ST.create({ trigger: '#salonSahne', start: 'top 70%', end: 'bottom 30%', onEnter: () => { salonKur(); kureGizle(true); $$('#salonSahne [data-say]').forEach(sayac); }, onEnterBack: () => kureGizle(true), onLeave: () => kureGizle(false), onLeaveBack: () => kureGizle(false) });
   ST.create({ trigger: '#salonSahne', start: 'top bottom+=400', onEnter: salonKur });
   ['#eslesMock', '#projeMock'].forEach(s => ST.create({ trigger: s, start: 'top 80%', onEnter: () => { $(s).classList.add('gorundu'); halkalar($(s)); } }));
   gsap.to('#hatDolu', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#adimHat', start: 'top 75%', end: 'bottom 55%', scrub: 0.6, onUpdate: self => $$('.adim').forEach((a, i) => a.classList.toggle('on', self.progress >= i / 3 - 0.02)) } });

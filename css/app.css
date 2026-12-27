@@ -56,8 +56,8 @@ main.icerik{min-width:0;display:flex;flex-direction:column}
 .ust .ic{display:flex;align-items:center;gap:12px;height:66px;padding:0 28px}
 .arama{flex:1;min-width:0;max-width:520px;display:flex;align-items:center;gap:10px;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:12px;padding:0 12px;height:42px;color:var(--soluk);cursor:text;transition:border-color .2s,box-shadow .2s}
 .arama:hover{border-color:#C9BFA4}
-.arama span{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:700px){.profil-kafa .bilgi,.profil-kafa .eylem{padding-top:0}.profil-kafa{gap:12px}#anaHarita{min-height:300px!important}}
+.arama span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arama span:nth-child(2){flex:1}.arama #aramaIk{display:flex}
 .arama kbd{font:600 11px/1 "Plus Jakarta Sans";border:1px solid var(--cizgi);border-radius:6px;padding:4px 6px;background:var(--krem)}
 .ust .sag{margin-left:auto;display:flex;gap:8px;align-items:center}
 .ikon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--cizgi);background:var(--beyaz);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--lacivert);transition:transform .15s,border-color .2s}
@@ -108,7 +108,7 @@ h3{font-size:15px;margin:0;font-weight:700}
 .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1200px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .satir{display:flex;align-items:center;gap:10px}
 .arasi{justify-content:space-between}
 .sar{flex-wrap:wrap}
@@ -153,8 +153,8 @@ h3{font-size:15px;margin:0;font-weight:700}
 input[type=text],input[type=number],input[type=search],select.f,textarea{width:100%;border:1px solid var(--cizgi);border-radius:11px;padding:10px 12px;background:#FDFCF8;outline:none;transition:border-color .2s,box-shadow .2s}
 input:focus,select.f:focus,textarea:focus{border-color:var(--mavi);box-shadow:0 0 0 4px rgba(46,120,199,.12)}
 textarea{resize:vertical;min-height:84px}
-label.alan{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--koyu)}
-label.alan small{font-weight:500;color:var(--soluk)}
+.alan{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--koyu)}
+.alan small{font-weight:500;color:var(--soluk)}
 .secimler{display:flex;flex-wrap:wrap;gap:6px}
 .secimler label{cursor:pointer}
 .secimler input{display:none}
@@ -420,3 +420,20 @@ svg.desen{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-e
 @keyframes toastg{to{opacity:0;transform:translateX(30px)}}
 @media(max-width:640px){.toast-kap{left:12px;right:12px;bottom:12px;align-items:stretch}.toast{max-width:none}}
 canvas#konfeti{position:fixed;inset:0;pointer-events:none;z-index:160}
+
+/* ---------- Sayfa ızgaraları ---------- */
+#anaIzgara{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin-bottom:16px}
+#pIzgara,#sIzgara{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#pjIzgara{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#fIzgara{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#eIzgara,#fnIzgara{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+#eIzgara,#sIzgara,#pjIzgara{align-items:start}
+.yapis{position:sticky;top:86px}
+#sOnizle{pointer-events:none}
+@media(max-width:1100px){#anaIzgara{grid-template-columns:1fr}}
+@media(max-width:1000px){#sIzgara,#pjIzgara,#fIzgara{grid-template-columns:1fr}#sIzgara .yapis{position:static}}
+@media(max-width:900px){#pIzgara,#eIzgara,#fnIzgara{grid-template-columns:1fr}#eIzgara .yapis{position:static}}
+/* Kart kapağıyla aynı renkteki avatar kaybolmasın */
+.yk .govde>.satir>.av{box-shadow:0 0 0 3px var(--beyaz)}
+@media(max-width:700px){.profil-kafa .bilgi{flex-basis:100%;padding-top:0}.profil-kafa .eylem{padding-top:0}.profil-kafa{gap:12px}}
+@media(max-width:640px){.yp-yazi{display:none}}

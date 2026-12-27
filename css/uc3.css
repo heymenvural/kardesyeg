@@ -18,7 +18,7 @@
 .cam-btn:hover{background:rgba(255,255,255,.16)}
 
 .kure-etiketler{position:absolute;inset:0;pointer-events:none;z-index:2}
-.kure-etiket{position:absolute;left:0;top:0;white-space:nowrap;font:700 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(15,30,51,.78);border:1px solid rgba(156,195,238,.35);padding:5px 8px;border-radius:8px;transition:opacity .25s;backdrop-filter:blur(4px)}
+.kure-etiket{position:absolute;left:0;top:0;white-space:nowrap;font:700 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(15,30,51,.88);border:1px solid rgba(156,195,238,.35);padding:5px 8px;border-radius:8px;transition:opacity .25s}
 .kure-etiket.ben{background:#E3B341;color:#14263F;border-color:#E3B341}
 .kure-etiket::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;border-right:inherit;border-bottom:inherit;transform:translateX(-50%) rotate(45deg)}
 .kure-ipucu{position:absolute;z-index:4;pointer-events:none;background:#fff;color:#14263F;border-radius:12px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:12.5px;min-width:200px;max-width:260px;opacity:0;transform:translate(14px,-50%) scale(.96);transition:opacity .15s,transform .15s}
@@ -31,7 +31,7 @@
 .webgl-yok b{color:#fff}
 
 .segment{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:rgba(15,30,51,.72);border:1px solid #2A4468;backdrop-filter:blur(8px)}
-.segment button{border:0;background:transparent;color:#C1CDDD;font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .2s;white-space:nowrap}
+.segment button{align-self:center;border:0;background:transparent;color:#C1CDDD;font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .2s;white-space:nowrap}
 .segment button:hover{color:#fff}
 .segment button.on{background:#E3B341;color:#14263F}
 .segment.acik{background:var(--beyaz);border-color:var(--cizgi)}
@@ -55,7 +55,7 @@
 .stant-s .ad{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Kart eğme efekti */
-.yk,.pk,.kpi,.esles-kart,.fon{transform-style:preserve-3d;will-change:transform;position:relative}
+.yk,.pk,.kpi,.esles-kart,.fon{transform-style:preserve-3d;position:relative}
 .yk::after,.pk::after,.esles-kart::after,.fon::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
 .yk:hover::after,.pk:hover::after,.esles-kart:hover::after,.fon:hover::after{opacity:1}
 

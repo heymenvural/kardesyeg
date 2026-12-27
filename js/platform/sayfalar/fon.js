@@ -13,7 +13,7 @@ SAYFALAR.fon = () => `
     <div class="grid g3" style="margin-bottom:16px">${FONLAR.map((f,i)=>{const n=projeler().filter(p=>p.program===f.ad).length; return `<div class="kart fon rise" style="--i:${i}"><div class="ust-f"><div class="ik" style="background:${f.bg};color:${f.r}">${ik(f.ik,20)}</div><div><h3>${esc(f.ad)}</h3><span class="soluk k12">Platformda ${n} proje</span></div></div>
       <dl><dt>Kimler</dt><dd>${esc(f.kim)}</dd><dt>YEG için</dt><dd>${esc(f.ne)}</dd></dl><div class="soluk k12" style="border-top:1px solid var(--krem2);padding-top:8px">${esc(f.not)}</div>
       ${n?`<a class="k12" href="#projeler" onclick="projeFiltre={sekme:'tum',program:'${esc(f.ad)}',q:''}" style="font-weight:700">Projeleri gör ${ik('ok',13)}</a>`:''}</div>`;}).join('')}</div>
-    <div class="grid" style="grid-template-columns:minmax(0,340px) minmax(0,1fr)" id="fnIzgara">
+    <div class="grid" id="fnIzgara">
       <div class="kart pad rise" style="--i:3"><h2 style="margin-bottom:14px">Festival maliyet hesaplayıcı</h2>
         ${[['fY','Katılımcı YEG sayısı',10,1],['fK','YEG başına kişi',3,1],['fM','Kişi başı ulaşım + konaklama (€)',650,50],['fE','Ev sahibi ortak gider (€)',15000,500]].map(([id,l,v,s])=>`<label class="alan" style="margin-bottom:12px">${l}<input type="number" id="${id}" value="${v}" min="0" step="${s}"></label>`).join('')}
         <label class="satir k12" style="cursor:pointer;font-weight:600"><input type="checkbox" id="fG"> Gençlik bileşeni (Erasmus+ / Dayanışma) ayrı başvuru olarak eklensin</label></div>
@@ -21,7 +21,6 @@ SAYFALAR.fon = () => `
     </div>
   </div>`;
 SAYFALAR.fon.sonra = () => {
-  const g=$('#fnIzgara'); if(matchMedia('(max-width:900px)').matches) g.style.gridTemplateColumns='1fr';
   const h = () => { const n=+$('#fY').value||0,k=+$('#fK').value||0,m=+$('#fM').value||0,e=+$('#fE').value||0,gc=$('#fG').checked; const kat=n*k*m, top=kat+e, pk=top?kat/top*100:0;
     $('#fnSonuc').innerHTML=[[para(kat),'Katılımcıların kendi bütçeleri'],[para(n?kat/n:0),'YEG başına ortalama'],[para(e),'Ev sahibi']].map(([s,l])=>`<div><div class="kpi" style="padding:0"><div class="s" style="font-size:22px">${s}</div><div class="l">${l}</div></div></div>`).join('');
     $('#fnBar').innerHTML=`<i data-w="${pk}" style="background:var(--mavi);width:${pk}%"></i><i style="background:var(--altin);width:${100-pk}%"></i>`;

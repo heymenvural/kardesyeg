@@ -20,7 +20,7 @@ function kureKur(kap, ayar = {}){
   return new Promise(res => uc3(Y3 => {
     if (!kap || !kap.isConnected) return res(null);
     if (!Y3.destek) { webglYok(kap); return res(null); }
-    const o = Object.assign({ ben: D.aktif, baglar: kureBaglari(), onSec: id => git('yeg/'+id), ipucuHTML: kureIpucu, otoDon: true, etiketler: true, interaktif: true }, ayar);
+    const o = Object.assign({ ben: D.aktif, baglar: kureBaglari(), onSec: id => git('yeg/'+id), ipucuHTML: kureIpucu, otoDon: true, etiketler: true, interaktif: true, tekerlekYok: true }, ayar);
     try {
       if (!KURE) KURE = new Y3.Kure(kap, { yegler: Y, ankara: ANKARA, ...o });
       else KURE.tasi(kap, o);
@@ -29,7 +29,6 @@ function kureKur(kap, ayar = {}){
   }));
 }
 
-const salonYeg = y => y ? ({ id:y.id, ad:y.ad, kisa:y.kisa, kod:y.kod, ulke:y.ulke, renkHex:`hsl(${y.h}, 46%, 40%)` }) : null;
 function salonStantlari(){ const f = festDurum(); return Object.entries(f.stant).map(([id,i]) => ({ i, yeg: salonYeg(yeg(id)) })); }
 
 function salonKur(kap, ayar = {}){

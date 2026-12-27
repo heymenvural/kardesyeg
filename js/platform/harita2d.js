@@ -13,7 +13,7 @@ class Harita {
     this.kur();
   }
   kur(){
-    const o = this.o, gor = id => !o.sadece || o.sadece.includes(id);
+    const o = this.o, gor = id => MAP.pts[id] && (!o.sadece || o.sadece.includes(id));
     const bagS = tumBaglar().filter(([a,b])=>gor(a)&&gor(b)).map(([a,b])=>{
       const benim = a===D.aktif||b===D.aktif, d=egri(a,b);
       return `<path class="bag kardes ${benim?'benim':''}" pathLength="1" d="${d}" data-a="${a}" data-b="${b}"/>${benim?`<path class="akis kardes" pathLength="1" d="${d}"/>`:''}`;
@@ -57,11 +57,11 @@ class Harita {
     const [x,y,w,h] = this.vb; cx ??= x+w/2; cy ??= y+h/2;
     const nw = w/f, nh = h/f; this.setVB([cx-(cx-x)/f, cy-(cy-y)/f, nw, nh]);
   }
-  odak(id, w=420){ const [x,y]=MAP.pts[id], h=w*this.vb0[3]/this.vb0[2]; this.setVB([x-w/2, y-h/2, w, h]); }
+  odak(id, w=420, anim=true){ if(!MAP.pts[id]) return; const [x,y]=MAP.pts[id], h=w*this.vb0[3]/this.vb0[2]; this.setVB([x-w/2, y-h/2, w, h], anim); }
   nokta(e){ const p = this.svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(this.svg.getScreenCTM().inverse()); }
   olaylar(){
     const svg = this.svg; let sur=null, hareket=0;
-    svg.addEventListener('wheel', e => { e.preventDefault(); const p=this.nokta(e); const [x,y,w,h]=this.vb, f = e.deltaY<0?1.25:.8;
+    if (this.o.kontrol) svg.addEventListener('wheel', e => { e.preventDefault(); const p=this.nokta(e); const [x,y,w,h]=this.vb, f = e.deltaY<0?1.25:.8;
       this.setVB([p.x-(p.x-x)/f, p.y-(p.y-y)/f, w/f, h/f], false); }, {passive:false});
     svg.addEventListener('pointerdown', e => { sur = {x:e.clientX, y:e.clientY, vb:[...this.vb]}; hareket=0; });
     svg.addEventListener('pointermove', e => {
@@ -84,12 +84,7 @@ class Harita {
   sec(id){ $$('.mk',this.svg).forEach(m=>m.classList.toggle('sec', m.dataset.id===id)); }
   katman(ad, acik){ $('.k-'+ad,this.svg)?.classList.toggle('gizli', !acik); if(acik) $$('.k-'+ad+' .bag',this.svg).forEach(p=>{p.classList.remove('ciz'); requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('ciz')));}); }
   filtre(f){ $$('.mk',this.svg).forEach(m=>m.classList.toggle('soluk', !f(yeg(m.dataset.id)))); }
-  ping(id){ const [x,y]=MAP.pts[id]; const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('class','ping'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',36); $('.k-efekt',this.svg).appendChild(c); setTimeout(()=>c.remove(),1500);
+  ping(id){ if(!MAP.pts[id]) return; const [x,y]=MAP.pts[id]; const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('class','ping'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',36); $('.k-efekt',this.svg).appendChild(c); setTimeout(()=>c.remove(),1500);
     const m=$(`.mk[data-id="${id}"]`,this.svg); if(m){ m.classList.add('parla'); setTimeout(()=>m.classList.remove('parla'),2200);} }
-  radar(id, ac=true){ const g=$('.k-efekt',this.svg); g.innerHTML=''; if(!ac) return; const [x,y]=MAP.pts[id];
-    for(let i=0;i<3;i++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('class','radar'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',520); c.style.animationDelay=(i*.66)+'s'; g.appendChild(c);} }
-  bagCiz(a,b){ const g=$('.k-kardes',this.svg), d=egri(a,b);
-    g.insertAdjacentHTML('beforeend',`<path class="bag kardes benim" pathLength="1" d="${d}"/><path class="akis kardes" pathLength="1" d="${d}"/>`);
-    const p=g.querySelectorAll('.bag'); const son=p[p.length-1]; requestAnimationFrame(()=>requestAnimationFrame(()=>son.classList.add('ciz'))); }
 }
 
