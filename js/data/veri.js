@@ -207,7 +207,7 @@ const MEVSIM = {'incir':[7,8,9],'zeytinyağı':[10,11,12],'kestane':[9,10,11],'b
 
 
 /* Coğrafi konumlar [enlem, boylam] — 3D küre için */
-const KOORD = {"menderes":[37.88,28.3],"kazdag":[39.62,26.85],"toros":[36.95,33.9],"karadeniz":[40.85,40.45],"kapadokya":[38.62,34.75],"firat":[38.35,38.3],"goller":[37.85,30.55],"trakya":[41.7,27.25],"antep":[37.1,37.4],"lavande":[44.05,5.25],"cantal":[45.05,2.65],"salento":[40.2,18.15],"langhe":[44.65,8.0],"higueras":[39.45,-6.2],"campina":[37.55,-4.45],"castanheiro":[41.8,-6.75],"evia":[38.6,24.0],"lesvos":[39.2,26.3],"rosevalley":[42.62,25.4],"transilvania":[46.3,24.8],"zagora":[43.62,16.45],"miodu":[49.8,22.4],"almtal":[47.4,13.6],"obstland":[48.5,9.35],"connemara":[53.42,-9.6],"kalix":[59.3,15.2]};
+const KOORD = {"menderes":[37.88,28.3],"kazdag":[39.62,26.85],"toros":[36.95,33.9],"karadeniz":[40.85,40.45],"kapadokya":[38.62,34.75],"firat":[38.35,38.3],"goller":[37.85,30.55],"trakya":[41.7,27.25],"antep":[37.1,37.4],"lavande":[44.05,5.25],"cantal":[45.05,2.65],"salento":[40.2,18.15],"langhe":[44.65,8.0],"higueras":[39.45,-6.2],"campina":[37.55,-4.45],"castanheiro":[41.8,-6.75],"evia":[38.6,24.0],"lesvos":[39.2,26.3],"rosevalley":[42.62,25.4],"transilvania":[46.3,24.8],"zagora":[43.62,16.45],"miodu":[49.8,22.4],"almtal":[47.4,13.6],"obstland":[48.5,9.35],"connemara":[53.42,-9.6],"kalix":[59.55,13.4]};
 const ANKARA = [39.93, 32.85];
 Y.forEach(y => { [y.lat, y.lon] = KOORD[y.id]; });
 

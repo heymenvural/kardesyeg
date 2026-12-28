@@ -47,7 +47,7 @@ function profilIcerik(y){
 SAYFALAR.yeg.sonra = (id) => {
   const y = yeg(id); if(!y) return;
   const kur = () => {
-    if ($('#pHarita')) { const h=new Harita($('#pHarita'),{kontrol:false,lejant:false,sadece:[id,...kardesleri(id)]}); h.odak(id, 520, false); }
+    if ($('#pHarita')) haritaKur($('#pHarita'), { mini:true, proje:false, sadece:[id, ...kardesleri(id)] }).then(h => { h?.sec(id); h?.odak(id, false); });
     canlandir($('#pIcerik'));
   };
   $$('#pSek button').forEach(bt=>bt.onclick=()=>{ profilSekme=bt.dataset.s; $$('#pSek button').forEach(x=>x.classList.toggle('on',x===bt)); $('#pIcerik').innerHTML=profilIcerik(y); kur(); });

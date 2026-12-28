@@ -67,7 +67,7 @@ setInterval(()=>{
   if (document.hidden) return;
   const o = olayUret(); AKIS.unshift(o); if(AKIS.length>40) AKIS.pop();
   const l = $('#akisListe'); if(l){ l.insertAdjacentHTML('afterbegin', olayHTML(o,true)); if(l.children.length>16) l.lastElementChild.remove(); }
-  if (aktifHarita && document.body.contains(aktifHarita.svg)) aktifHarita.ping(o.aktor);
+  if (aktifHarita?.kok.isConnected) aktifHarita.ping(o.aktor);
   if (aktifKure?.kok.isConnected) aktifKure.ping(o.aktor, o.tip==='kardes'?0xF2C14E:0xffffff);
   $$('small[data-z]').forEach(s=>s.textContent=sureMetin(+s.dataset.z));
 }, 6500);

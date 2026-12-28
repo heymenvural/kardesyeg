@@ -92,10 +92,8 @@ SAYFALAR.proje = (id) => {
 function yorumHTML(c, yeni){ const y=yeg(c.y); return `<div class="yorum ${yeni?'yeni':''}">${avS(y)}<div style="flex:1"><div class="satir" style="gap:8px"><b style="font-size:13.5px">${esc(y.ad)}</b><span class="soluk k12">${esc(c.z)}</span></div><p style="margin:4px 0 0;font-size:13.5px">${esc(c.m)}</p></div></div>`; }
 SAYFALAR.proje.sonra = (id) => {
   const p = proje(id); if(!p) return;
-  const ids=[p.lider,...projeOrtaklari(p)].filter(i=>MAP.pts[i]);
-  const h = new Harita($('#pjHarita'),{kardes:false,proje:true,kontrol:false,lejant:false,sadece:ids});
-  if (ids.length) { const xs=ids.map(i=>MAP.pts[i][0]), ys=ids.map(i=>MAP.pts[i][1]); const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
-  const w=Math.max(260,(maxx-minx)*1.5), cx=(minx+maxx)/2, cy=(miny+maxy)/2; h.setVB([cx-w/2,cy-w*.29,w,w*.58],false); }
+  const ids = [p.lider, ...projeOrtaklari(p)];
+  haritaKur($('#pjHarita'), { mini:true, kardes:false, sadece:ids }).then(h => h?.tumu(false));
   setTimeout(()=>$$('#donut circle').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.d)),200);
   $('#yorumGonder').onclick = () => { const m=$('#yorumGir').value.trim(); if(!m) return; const c={y:D.aktif,m,z:'şimdi'};
     (D.yorumEk[p.id]=D.yorumEk[p.id]||[]).push(c); kaydet(); const kap=$('#yorumlar'); if(kap.querySelector('p.soluk')) kap.innerHTML=''; kap.insertAdjacentHTML('beforeend',yorumHTML(c,true)); $('#yorumGir').value='';

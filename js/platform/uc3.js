@@ -14,7 +14,7 @@ function kureBaglari(){
 function kureIpucu(y){
   return `<b>${esc(y.ad)}</b><span>${esc(y.yer)}</span><div class="ur">${y.urun.map(u=>(URUN_EMOJI[u]||'')+' '+esc(u)).join(' · ')}</div><small>${kardesleri(y.id).length} kardeş YEG · ${yegProjeleri(y.id).length} proje · tıklayın</small>`;
 }
-function webglYok(kap){ kap.innerHTML = `<div class="webgl-yok">${ik('dunya',28)}<b>3D gösterim bu cihazda açılamadı</b><span>Ağ haritasının 2D görünümünü kullanabilirsiniz.</span><a class="btn cizgi k" href="#harita">2D haritayı aç</a></div>`; }
+function webglYok(kap){ kap.innerHTML = `<div class="webgl-yok">${ik('dunya',28)}<b>3D gösterim bu cihazda açılamadı</b><span>YEG'lere listeden ulaşabilirsiniz.</span><a class="btn cizgi k" href="#yegler">YEG listesini aç</a></div>`; }
 
 function kureKur(kap, ayar = {}){
   return new Promise(res => uc3(Y3 => {

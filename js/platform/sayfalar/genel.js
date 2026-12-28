@@ -52,7 +52,7 @@ SAYFALAR.genel = () => {
   </div>`;
 };
 SAYFALAR.genel.sonra = () => {
-  kureKur($('#anaKure')).then(k => { if(!k) return; if(!YUMUSAK) k.ucus(43, 17, 3.1); kureGorusBagla(k); });
+  kureKur($('#anaKure')).then(k => { if(!k) return; if(!YUMUSAK) k.ucus(44, 16, 2.5); kureGorusBagla(k); });
   $('#akisListe').addEventListener('click', akisTikla);
 };
 

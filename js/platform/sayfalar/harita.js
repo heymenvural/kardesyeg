@@ -1,44 +1,66 @@
 /* ---------- Harita ---------- */
+/* Görünüm, süzgeç ve seçim, sayfa arka planda yenilense de korunur */
+const hDurum = { mod:'3d', u:'', g:'', q:'', kardes:true, proje:true, sec:null };
 SAYFALAR.harita = () => `
   <div class="sayfa">
     <div class="kafa"><div><div class="ust-etiket">${ik('harita',14)} Ağ haritası</div><h1>Avrupa ve Türkiye'de <em>${Y.length} YEG</em>, ${tumBaglar().length} kardeş bağı</h1></div>
-      <div class="segment acik" id="hMod"><button data-m="3d" class="${haritaMod==='3d'?'on':''}">${ik('dunya',15)} 3D küre</button><button data-m="2d" class="${haritaMod==='2d'?'on':''}">${ik('harita',15)} 2D harita</button></div></div>
-    <div class="harita-kap ${haritaMod==='3d'?'kure-kap':''}" id="tamHarita" style="height:calc(100vh - 220px);min-height:520px">
+      <div class="segment acik" id="hMod"><button data-m="3d" class="${hDurum.mod==='3d'?'on':''}">${ik('dunya',15)} 3D küre</button><button data-m="2d" class="${hDurum.mod==='2d'?'on':''}">${ik('harita',15)} 2D harita</button></div></div>
+    <div class="hs">
+      <aside class="kart hs-yan">
+        <div class="hs-suz">
+          <input class="f" type="search" id="hQ" placeholder="YEG veya bölge ara…" aria-label="YEG veya bölge ara" value="${esc(hDurum.q)}" autocomplete="off">
+          <div class="segment acik" id="hG">${[['','Hepsi'],['tr','Türkiye'],['ab','Avrupa']].map(([k,l])=>`<button data-g="${k}" class="${hDurum.g===k?'on':''}">${l}</button>`).join('')}</div>
+          <select class="f" id="hU" aria-label="Ürün"><option value="">Tüm ürünler</option>${TUM_URUN.map(u=>`<option ${hDurum.u===u?'selected':''}>${esc(u)}</option>`).join('')}</select>
+          <div class="hs-kat"><label><input type="checkbox" id="kK" ${hDurum.kardes?'checked':''}> Kardeş bağları</label><label><input type="checkbox" id="kP" ${hDurum.proje?'checked':''}> Projeler</label></div>
+        </div>
+        <div class="hs-say" id="hSay"></div>
+        <div class="hs-liste" id="hListe"></div>
+      </aside>
+      <div class="harita-kap" id="tamHarita"></div>
+      <div class="cam" id="hDetay"></div>
     </div>
   </div>`;
-let haritaMod = '3d';
 SAYFALAR.harita.sonra = () => {
-  const kap = $('#tamHarita');
-  $$('#hMod button').forEach(b => b.onclick = () => { haritaMod = b.dataset.m; yenile(true); });
-  let H;
-  if (haritaMod === '3d') {
-    H = { filtre: f => KURE?.vurgula(Y.filter(f).map(y=>y.id).length===Y.length ? null : Y.filter(f).map(y=>y.id)), katman: (t,a) => KURE?.katman(t,a), odak: id => KURE?.odak(id, 2.1) };
-    kureKur(kap, { onSec: id => detay(id), tekerlekYok: false }).then(k => k && !YUMUSAK && k.ucus(44, 16, 3.3));
-  } else { aktifHarita = H = new Harita(kap, {vb:[0,40,1000,620], proje:true, onSec:id=>detay(id)}); }
-  kap.insertAdjacentHTML('beforeend', `
-    <div class="harita-ust">
-      <div class="cam" style="padding:12px 14px;width:260px;max-width:calc(100% - 20px)">
-        <div class="satir" style="font-weight:700;margin-bottom:10px">${ik('katman',16)} Katmanlar</div>
-        <label class="satir k12" style="margin-bottom:6px;cursor:pointer"><input type="checkbox" id="kK" checked> Kardeş bağları</label>
-        <label class="satir k12" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" id="kP" checked> Proje ortaklıkları</label>
-        <select class="f" id="hU" style="background:#1B3152;border-color:#2F4E79;color:#fff;padding:8px 10px;margin-bottom:8px"><option value="">Tüm ürünler</option>${TUM_URUN.map(u=>`<option>${esc(u)}</option>`).join('')}</select>
-        <select class="f" id="hG" style="background:#1B3152;border-color:#2F4E79;color:#fff;padding:8px 10px"><option value="">Türkiye + Avrupa</option><option value="tr">Yalnızca Türkiye</option><option value="ab">Yalnızca Avrupa</option></select>
-      </div>
-      <div class="cam" id="hDetay" style="width:300px;max-width:calc(100% - 20px);padding:0;overflow:hidden;transform:translateX(30px);opacity:0;transition:all .35s var(--ease);pointer-events:none"></div>
-    </div>`);
-  const filtre = () => { const u=$('#hU').value, g=$('#hG').value; H.filtre(y => (!u||y.urun.includes(u)) && (!g || (g==='tr')===trMi(y))); };
-  $('#kK').onchange = e => H.katman('kardes', e.target.checked);
-  $('#kP').onchange = e => H.katman('proje', e.target.checked);
-  $('#hU').onchange = filtre; $('#hG').onchange = filtre;
-  function detay(id){
-    const y = yeg(id), d = $('#hDetay'), k = kardesleri(id);
-    haritaMod==='3d' ? H.odak(id) : H.odak(id, 520);
-    d.innerHTML = `<div style="height:56px;background:linear-gradient(120deg,${renk(y)},#14263F)"></div>
-      <div style="padding:0 16px 16px;margin-top:-22px">${av(y)}<div style="margin-top:10px;font-weight:800;font-size:15px">${esc(y.ad)}</div><div style="font-size:12.5px;color:#9FB2CC">${esc(y.yer)}</div>
-      <div style="margin:10px 0;font-size:12.5px">${y.urun.map(u=>(URUN_EMOJI[u]||'')+' '+esc(u)).join('<br>')}</div>
-      <div style="font-size:12px;color:#9FB2CC;margin-bottom:12px">${k.length} kardeş: ${k.map(x=>esc(yeg(x).ad)).join(', ')||'—'}</div>
-      <div class="satir"><button class="btn altin k" onclick="git('yeg/${id}')">Profili aç</button>${id!==D.aktif&&!kardesMi(id)?`<button class="btn k" style="background:#1B3152;color:#fff" onclick="teklifModal('${id}')">Kardeş teklifi</button>`:''}</div></div>`;
-    d.style.cssText += ';transform:none;opacity:1;pointer-events:auto';
+  const s = hDurum; let H = null;
+  const uyar = y => { const q = s.q.trim().toLocaleLowerCase('tr'); return (!s.u||y.urun.includes(s.u)) && (!s.g||(s.g==='tr')===trMi(y)) && (!q||[y.ad,y.yer,y.ulke].join(' ').toLocaleLowerCase('tr').includes(q)); };
+  const listele = () => {
+    const l = Y.filter(uyar).sort((a,b) => (b.id===D.aktif)-(a.id===D.aktif) || trMi(b)-trMi(a) || a.ad.localeCompare(b.ad,'tr'));
+    $('#hSay').textContent = l.length ? `${l.length} YEG` : '';
+    $('#hListe').innerHTML = l.map(y => `<button type="button" class="hs-o ${y.id===s.sec?'on':''}" data-id="${y.id}">${avS(y)}<span><b>${esc(y.ad)}</b><small>${esc(y.yer)}</small></span>${y.id===D.aktif?'<i class="hs-rz siz">Siz</i>':kardesMi(y.id)?'<i class="hs-rz">Kardeş</i>':''}</button>`).join('') || '<div class="bos">Bu süzgece uyan YEG yok</div>';
+    $$('#hListe .hs-o').forEach(b => { b.onclick = () => ac(b.dataset.id); b.onmouseenter = () => H?.uzerine(b.dataset.id); b.onmouseleave = () => H?.uzerine(null); });
+  };
+  const suz = () => { if (s.sec && !uyar(yeg(s.sec))) kapat(); listele(); H?.filtre(Y.every(uyar) ? null : uyar); if (H && !s.sec) H.tumu(); };
+  function detay(){
+    const d = $('#hDetay'), y = s.sec && yeg(s.sec); d.classList.toggle('on', !!y); if (!y) return;
+    const k = kardesleri(y.id), p = yegProjeleri(y.id);
+    d.innerHTML = `<button type="button" class="hd-kapat">${ik('geri',15)} Tüm liste</button>
+      <div class="hd-kafa">${av(y)}<div><b>${esc(y.ad)}</b><span>${esc(y.yer)}</span></div></div>
+      <div class="hd-urun">${y.urun.map(u=>`<span>${URUN_EMOJI[u]||''} ${esc(u)}</span>`).join('')}</div>
+      <p class="hd-ozet">${esc(y.hak)}</p>
+      <div class="hd-b">Kardeş YEG'leri</div><div class="hd-k">${k.map(x=>`<button type="button" data-id="${x}">${esc(yeg(x).ad)}</button>`).join('')||'<span class="hd-yok">Henüz kardeşi yok</span>'}</div>
+      ${p.length?`<div class="hd-b hd-p-b">Projeleri</div><div class="hd-p">${p.slice(0,3).map(x=>`<a href="#proje/${x.id}">${esc(x.ad)}</a>`).join('')}</div>`:''}
+      <div class="satir hd-e"><a class="btn altin k" href="#yeg/${y.id}">Profili aç</a>${y.id!==D.aktif&&!kardesMi(y.id)?`<button type="button" class="btn k cam-btn" id="hdTeklif">Kardeş teklifi</button>`:''}</div>`;
+    $('.hd-kapat',d).onclick = () => { kapat(); H?.tumu(); };
+    $$('.hd-k button',d).forEach(b => b.onclick = () => ac(b.dataset.id));
+    if ($('#hdTeklif')) $('#hdTeklif').onclick = () => teklifModal(y.id);
   }
-};
+  function ac(id){
+    if (!uyar(yeg(id))) { s.u = s.g = s.q = ''; $('#hQ').value = $('#hU').value = ''; $$('#hG button').forEach(b => b.classList.toggle('on', !b.dataset.g)); H?.filtre(null); }
+    s.sec = id; listele(); detay(); const l = $('#hListe'), o = $('#hListe .on'); if (o) l.scrollTop = o.offsetTop-l.clientHeight/2;
+    H?.sec(id); H?.odak(id);
+  }
+  function kapat(){ s.sec = null; detay(); $$('#hListe .on').forEach(x => x.classList.remove('on')); H?.sec(null); }
 
+  $$('#hMod button').forEach(b => b.onclick = () => { s.mod = b.dataset.m; $$('#hMod button').forEach(x => x.classList.toggle('on', x===b)); H?.modSec(s.mod); });
+  $$('#hG button').forEach(b => b.onclick = () => { s.g = b.dataset.g; $$('#hG button').forEach(x => x.classList.toggle('on', x===b)); suz(); });
+  $('#hU').onchange = e => { s.u = e.target.value; suz(); };
+  $('#hQ').oninput = e => { s.q = e.target.value; suz(); };
+  $('#kK').onchange = e => { s.kardes = e.target.checked; H?.katman('kardes', s.kardes); };
+  $('#kP').onchange = e => { s.proje = e.target.checked; H?.katman('proje', s.proje); };
+  listele(); detay();
+  const yumusak = YUMUSAK && HARITA;
+  haritaKur($('#tamHarita'), { mod:s.mod, kardes:s.kardes, proje:s.proje, ankara:true, onSec:ac, onBos:kapat }).then(h => {
+    if (!h) return; H = h; if (!Y.every(uyar)) h.filtre(uyar); if (s.sec) h.sec(s.sec);
+    if (!yumusak) s.sec ? h.odak(s.sec, false) : h.tumu(false);
+  });
+};

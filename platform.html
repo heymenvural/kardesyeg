@@ -11,6 +11,7 @@
 <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fontlar.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/uc3.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
@@ -19,7 +20,6 @@
 <link rel="modulepreload" href="js/3d/kalite.js">
 <link rel="modulepreload" href="js/3d/kure.js">
 <link rel="modulepreload" href="js/3d/salon.js">
-<link rel="preload" href="data/kure.json" as="fetch" crossorigin>
 <script type="module" src="js/3d/index.js"></script>
 </head>
 <body>
@@ -78,13 +78,12 @@
 <canvas id="konfeti"></canvas>
 
 
-<script src="js/data/harita2d.js"></script>
 <script src="js/data/veri.js"></script>
 <script src="js/ortak.js"></script>
 <script src="js/platform/ikonlar.js"></script>
 <script src="js/platform/durum.js"></script>
 <script src="js/platform/ui.js"></script>
-<script src="js/platform/harita2d.js"></script>
+<script src="js/platform/harita-motoru.js"></script>
 <script src="js/platform/akis.js"></script>
 <script src="js/platform/sayfalar/_cekirdek.js"></script>
 <script src="js/platform/sayfalar/genel.js"></script>
