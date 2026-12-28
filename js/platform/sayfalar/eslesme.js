@@ -21,7 +21,7 @@ SAYFALAR.eslesme = () => {
         <button class="btn ana" style="width:100%" id="eBasla">${ik('parilti',16)} Eşleştir</button>
       </div>
       <div class="grid" style="align-content:start">
-        <div class="kart rise" style="--i:1;overflow:hidden"><div class="kure-kap" id="eKure" style="border-radius:0;height:380px"><div class="kure-ust"><div class="k12" style="color:#C9D4E3" id="eKureNot">${ik('hedef',14)} Konumunuz merkezde · eşleştirme küre üzerinde taranır</div></div></div>
+        <div class="kart rise" style="--i:1;overflow:hidden"><div class="kure-kap" id="eKure" style="border-radius:0"><div class="kure-ust"><div class="k12" id="eKureNot">${ik('hedef',14)} Konumunuz merkezde · eşleştirme küre üzerinde taranır</div></div></div>
           <div class="pad" id="eTarama" style="padding:14px 18px"><div class="soluk k12">Kriterleri seçip <b>Eşleştir</b>'e basın.</div></div></div>
         <div class="grid" id="eSonuc"></div>
       </div>
@@ -31,7 +31,7 @@ SAYFALAR.eslesme = () => {
 function gelenRed(id){ D.gelen[D.aktif]=D.gelen[D.aktif].filter(x=>x!==id); kaydet(); const el=$('#gel-'+id); if(el){ el.style.transition='all .3s'; el.style.opacity=0; el.style.transform='translateX(20px)'; setTimeout(()=>yenile(true),300);} toast('Teklif reddedildi','x'); }
 SAYFALAR.eslesme.sonra = () => {
   $('#eK').value = eslesme.kapsam;
-  kureKur($('#eKure'), { otoDon:false }).then(k => { if(!k) return; if(!YUMUSAK) k.odak(D.aktif, 3.0); if (eslesme.sonuc) adayYaylari(false); });
+  kureKur($('#eKure'), { otoDon:false }).then(k => { if(!k) return; if(!YUMUSAK) k.odak(D.aktif, 2.6); if (eslesme.sonuc) adayYaylari(false); });
   $$('input[name=eu]').forEach(x=>x.onchange=()=>eslesme.urun=$$('input[name=eu]:checked').map(i=>i.value));
   $$('input[name=eo]').forEach(x=>x.onchange=()=>eslesme.onc=$$('input[name=eo]:checked').map(i=>i.value));
   $('#eK').onchange = e => eslesme.kapsam = e.target.value;
@@ -40,7 +40,7 @@ SAYFALAR.eslesme.sonra = () => {
 };
 function esles(){
   const b = ben(), e = eslesme, bt = $('#eBasla'); bt.disabled = true;
-  if (aktifKure) { aktifKure.yaylariKur(kureBaglari(), false); aktifKure.vurgula(null); aktifKure.odak(b.id, 3.6); aktifKure.radar(b.id); }
+  if (aktifKure) { aktifKure.yaylariKur(kureBaglari(), false); aktifKure.vurgula(null); aktifKure.odak(b.id, 3.0); aktifKure.radar(b.id); }
   const adimlar = [`${Y.length-1} YEG taranıyor`,'Ürün uyumu hesaplanıyor','Öncelikler ve dil karşılaştırılıyor','Sonuçlar sıralanıyor'];
   $('#eTarama').innerHTML = `<div class="tarama">${adimlar.map((a,i)=>`<div class="a" id="ta${i}"><span class="don" style="visibility:hidden"></span>${a}</div>`).join('')}</div>`;
   $('#eSonuc').innerHTML = Array.from({length:3},()=>`<div class="iskelet" style="height:96px"></div>`).join('');

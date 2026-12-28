@@ -410,7 +410,7 @@ export class Kure {
       let el = this.etiketEl.get(id);
       if (!el) { el = document.createElement('div'); el.className = 'kure-etiket' + (id === this.o.ben ? ' ben' : ''); el.textContent = m.y.ad; this.etiketKat.appendChild(el); this.etiketEl.set(id, el); }
       m.tepe.getWorldPosition(w);
-      const p = w.project(this.kam), g = (el._g ||= el.offsetWidth) + 6, x = (p.x * 0.5 + 0.5) * this.w, y = (-p.y * 0.5 + 0.5) * this.h;
+      const p = w.project(this.kam), g = (el._g ||= el.offsetWidth) + 6, ex = (p.x * 0.5 + 0.5) * this.w, x = ex > 0 && ex < this.w ? Math.max(g / 2, Math.min(this.w - g / 2, ex)) : ex, y = (-p.y * 0.5 + 0.5) * this.h;
       const gor = this.yuzuk(m.g) && m.simdiYuk > 0.01 && !dolu.some(d => Math.abs(d[0] - x) < (d[2] + g) / 2 && Math.abs(d[1] - y) < 27);
       if (gor) dolu.push([x, y, g]);
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -140%)`;

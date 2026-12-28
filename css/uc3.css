@@ -66,3 +66,9 @@
 @media(max-width:640px){.kure-lejant{display:none}.kure-kart .kure-kap{min-height:380px}.salon-kap{height:440px}}
 @media (prefers-reduced-motion: reduce){.yk,.pk,.kpi,.esles-kart,.fon{transform:none!important}}
 .kure-ust .btn{flex:none}
+
+#eKure{height:380px}
+@media(min-width:901px){#eKure{height:clamp(420px,62vh,600px)}}
+/* Kürenin üstündeki yazılar açık renkli arazide de okunsun */
+.kure-kap::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,23,41,.85),rgba(11,23,41,0))}
+#eKureNot{color:#E6ECF4}

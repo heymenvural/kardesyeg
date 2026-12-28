@@ -5,7 +5,7 @@ SAYFALAR.yegler = () => `
     <div class="kafa"><div><div class="ust-etiket">${ik('ekip',14)} YEG dizini</div><h1>Ağdaki <em>yerel eylem grupları</em></h1><p class="aciklama">Türkiye ve Avrupa'daki YEG'lerin profilleri, ürünleri ve aradıkları iş birlikleri.</p></div>
       <a class="btn cizgi" href="#harita">${ik('harita',16)} Haritada gör</a></div>
     <div class="satir sar" style="margin-bottom:18px">
-      <div style="flex:1;min-width:220px;position:relative"><span style="position:absolute;left:12px;top:11px;color:var(--soluk)">${ik('ara',18)}</span><input type="search" id="yAra" placeholder="YEG, bölge, ürün veya öncelik…" style="padding-left:40px"></div>
+      <div style="flex:1 1 300px;position:relative"><span style="position:absolute;left:12px;top:11px;color:var(--soluk)">${ik('ara',18)}</span><input type="search" id="yAra" placeholder="YEG, bölge, ürün veya öncelik…" style="padding-left:40px"></div>
       <select class="f" id="yUlke" style="width:auto"><option value="">Tüm ülkeler</option>${ULKELER.map(u=>`<option>${u}</option>`).join('')}</select>
       <select class="f" id="yUrun" style="width:auto"><option value="">Tüm ürünler</option>${TUM_URUN.map(u=>`<option>${esc(u)}</option>`).join('')}</select>
     </div>

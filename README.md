@@ -47,6 +47,7 @@ vendor/               three.js 0.160, MapLibre GL 6.23, OrbitControls, GSAP 3.12
 
 ## Sunum öncesi
 
+- **Sunum turu:** Sol menüdeki “Sunum turu” platformu 10 adımda gezdirir. ← → tuşları veya sunum kumandasıyla ilerler, Esc kapatır. Metinler `js/platform/sunum.js` içindedir.
 - **Temiz başlangıç:** Platformun en altındaki "Başa dön" tüm denemeleri siler.
 - **İnternet:** Sayfalar dış bağlantı kullanmaz; yerel sunucuyla internetsiz de çalışır.
 - **Simüle edilenler:** Teklif, başvuru ve mesaj yanıtları birkaç saniye içinde kendiliğinden gelir. Canlı akış, otomatik çeviri ve festival yanıtları da örnektir.
