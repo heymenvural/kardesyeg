@@ -27,7 +27,7 @@ js/
   data/veri.js        YEG'ler, projeler, mesajlar, koordinatlar  ← içerik buradan düzenlenir
   ortak.js            iki sayfanın ortak yardımcıları (eşleştirme puanı, sayaç, renk)
   3d/kure.js          Three.js dünya küresi (gerçek arazi yüzeyi, ışık sütunları, akan yaylar)
-  3d/salon.js         Three.js YEGFEST salonu (stantlar, ziyaretçiler, LED ekran, kamera turu)
+  3d/salon.js         Three.js YEGFEST salonu (stantlar, sahne ve halay ekibi, ziyaretçiler, akşam gösterisi, kamera turu)
   3d/kalite.js        cihaz yavaşlarsa 3D çözünürlüğünü kendiliğinden düşürür
   3d/index.js         3D modüllerini platforma açar (window.YEG3D)
   platform/           platform mantığı (durum, arayüz, akış, 3D köprüsü)
@@ -53,6 +53,7 @@ vendor/               three.js 0.160, MapLibre GL 6.23, OrbitControls, GSAP 3.12
 - **Simüle edilenler:** Teklif, başvuru ve mesaj yanıtları birkaç saniye içinde kendiliğinden gelir. Canlı akış, otomatik çeviri ve festival yanıtları da örnektir.
 - **Tarihler:** "Yaklaşan" etkinlikler ve son başvuru günleri açılış gününe göre hesaplanır (`veri.js`: `gun`, `tarihYaz`).
 - **Hesap değiştirme:** Örnek mesaj ve bildirimler yalnızca Menderes Vadisi YEG hesabındadır.
+- **Festival gösterisi:** “Festival gününü oynat” seçili günün programını salonda sırayla gezer; 17:00 ve sonrasındaki oturumlarda akşam ışıkları açılır. Davet kartları sütunlar arasında sürüklenebilir.
 - **3D salon:** Tekerlek sayfayı kaydırır; yakınlaştırmak için Ctrl + tekerlek.
 
 ## Harita verisi

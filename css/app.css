@@ -354,9 +354,31 @@ textarea{resize:vertical;min-height:84px}
 .sihir-govde{animation:yuksel .4s var(--ease)}
 
 /* Festival */
-.fest-hero{border-radius:var(--r);padding:30px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,#14263F 0%,#1F3A5F 55%,#2E5584 100%)}
+.fest-hero{border-radius:var(--r);padding:58px 30px 30px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(600px 300px at 82% 100%,rgba(227,179,65,.28),transparent 70%),linear-gradient(120deg,#14263F 0%,#1F3A5F 55%,#2E5584 100%)}
+.fh-yazi{position:relative;max-width:640px}
+.fh-yazi p{color:#C9D4E3;max-width:560px;margin:10px 0 0}
+.fh-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+.fh-btn:hover{background:rgba(255,255,255,.18)}
+.fh-ip{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none;min-width:760px}
+.fh-ip .fl{position:absolute;width:15px;height:20px;margin-left:-7px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:flama 2.6s ease-in-out infinite}
+@keyframes flama{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) skewX(6deg)}}
+.fh-sahne{position:absolute;right:24px;bottom:12px;width:min(400px,36%);pointer-events:none}
+.fh-sahne svg{width:100%;display:block;overflow:visible}
+.fh-kisi{animation:halay .72s ease-in-out infinite}
+@keyframes halay{0%,100%{transform:none}50%{transform:translateY(-7px)}}
+.fh-urun{position:absolute;bottom:48%;font-size:25px;line-height:1;opacity:0;animation:urunuc 8s linear infinite}
+@keyframes urunuc{0%{opacity:0;transform:translateY(20px) scale(.6)}15%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(14px,-125px) rotate(18deg) scale(1.1)}}
+.fest-yol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0}
+.fest-yol .kpi{display:flex;align-items:center;gap:14px;padding:16px;overflow:visible}
+.fest-yol .kpi+.kpi::before{content:"";position:absolute;left:-17px;width:17px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--altin) 0 5px,transparent 5px 9px);animation:yolak 1s linear infinite}
+@keyframes yolak{to{background-position:9px 0}}
+.fest-yol .kpi .l{margin-top:5px}
+.fy-ik{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:#FBF3D9;color:var(--altin-k)}
+.fest-yol .kpi.arti .fy-ik{animation:artis .8s var(--ease)}
+@keyframes artis{0%{box-shadow:0 0 0 0 rgba(227,179,65,.7)}35%{transform:scale(1.2);background:var(--altin-a);color:var(--koyu)}100%{box-shadow:0 0 0 18px rgba(227,179,65,0)}}
+@media(max-width:1100px){.fh-sahne{display:none}.fest-yol{grid-template-columns:repeat(2,minmax(0,1fr))}.fest-yol .kpi+.kpi::before{display:none}}
+@media(max-width:640px){.fest-hero{padding:54px 20px 24px}.fest-yol{gap:10px}.fest-yol .kpi{padding:12px;gap:10px}.fy-ik{width:36px;height:36px}}
 svg.desen{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
-.fest-hero svg.desen{left:auto;bottom:auto;height:auto;right:-40px;top:-40px;width:420px;opacity:.18}
 .fest-hero h1{color:#fff}
 .fest-hero h1 em{color:var(--altin-a)}
 .fest-hero .bilgi{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:#C9D4E3}
@@ -366,6 +388,23 @@ svg.desen{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-e
 .kolon .kb{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;margin:2px 4px 12px}
 .kolon .kb span{background:var(--beyaz);border-radius:999px;font-size:11.5px;padding:2px 9px;color:var(--soluk)}
 .kk{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--g1)}
+.kk{position:relative;cursor:grab;transition:box-shadow .2s,opacity .2s}
+.kk:hover{box-shadow:var(--g2)}
+.kk.surukle{opacity:.35}
+.kk.ucuyor{z-index:5;box-shadow:var(--g2);pointer-events:none}
+.kk-rozet{position:absolute;right:-6px;top:-8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--altin-a);color:var(--koyu);box-shadow:var(--g1);animation:rozet 1.7s var(--ease) forwards;pointer-events:none}
+@keyframes rozet{0%{transform:scale(0)}25%{transform:scale(1.15)}35%,75%{transform:none;opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.kolon{transition:background .2s,box-shadow .2s}
+.kolon.hedef{background:#FBF3D9;box-shadow:inset 0 0 0 2px var(--altin-a)}
+.kolon-bos{display:grid;justify-items:center;gap:6px;padding:26px 10px;border:1.5px dashed var(--krem3);border-radius:12px;color:var(--soluk);font-size:12.5px}
+.fprog{position:relative}
+.po{position:relative;display:flex;gap:12px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:10px 8px;border-radius:12px;cursor:pointer;font:inherit;color:inherit;transition:background .2s}
+.po>b{width:44px;flex:none;color:var(--lacivert);line-height:28px}
+.po .nk{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--krem);color:var(--altin-k);border:1.5px solid var(--cizgi);position:relative;z-index:1;transition:all .25s}
+.po:not(:last-child)::before{content:"";position:absolute;left:77px;top:38px;bottom:-10px;width:2px;background:var(--krem3)}
+.po .ba{display:block;font-weight:600;line-height:1.4;padding-top:3px}
+.po:hover,.po.on{background:#FFFBEF}
+.po:hover .nk,.po.on .nk{background:var(--altin-a);border-color:var(--altin-a);color:var(--koyu);transform:scale(1.08)}
 .kk.gel{animation:gel .55s var(--ease)}
 @keyframes gel{from{opacity:0;transform:translateX(-24px) scale(.96)}to{opacity:1;transform:none}}
 .salon svg{width:100%;height:auto;display:block}

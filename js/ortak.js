@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const trMi = y => y.kod === 'TR';
 const renk = y => trMi(y) ? `hsl(${y.h} 42% 32%)` : `hsl(${y.h} 46% 40%)`;
 /* 3D salonun beklediği YEG biçimi (three.js virgüllü hsl ister) */
-const salonYeg = y => y ? ({ id:y.id, ad:y.ad, kisa:y.kisa, kod:y.kod, ulke:y.ulke, renkHex:`hsl(${y.h}, 46%, 40%)` }) : null;
+const salonYeg = y => y ? ({ id:y.id, ad:y.ad, kisa:y.kisa, kod:y.kod, ulke:y.ulke, renkHex:`hsl(${y.h}, 58%, 46%)`, emoji:URUN_EMOJI[y.urun[0]] }) : null;
 
 const sayiYaz = n => n.toLocaleString('tr-TR');
 /* Sayıyı 0'dan hedefe doğru saydırır: <b data-say="26"> */
